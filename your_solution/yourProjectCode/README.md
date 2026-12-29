@@ -1,6 +1,6 @@
 # Trip Agents — Implementation Guide
 
-Python implementation of the constraint-aware multi-agent travel planner. For the project overview, architecture, final results, and case study, see the [root README](../../README.md).
+Python implementation of the constraint-aware multi-agent travel planner. For the project overview, architecture, final results, and case study, see [PROJECT_OVERVIEW.md](../../PROJECT_OVERVIEW.md).
 
 ## Setup
 
@@ -22,7 +22,9 @@ $env:PYTHONPATH = "your_solution/yourProjectCode/src"
 export PYTHONPATH="your_solution/yourProjectCode/src"
 ```
 
-The default model is local Ollama `qwen2.5:7b`. For live calls, start Ollama and pull the model. Configuration options are documented in [.env.example](.env.example); copy it to `.env` if required. Never commit real credentials.
+The default model is local Ollama `qwen2.5:7b`. For live calls, start Ollama and pull the model. Copy [env.example](env.example) to `.env` if custom settings are needed. Never commit real credentials.
+
+Recommended values used for the recorded runs: `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL=http://127.0.0.1:11434`, `LLM_MODEL=qwen2.5:7b`, `LLM_NUM_CTX=16384`, `LLM_TEMPERATURE=0.1`, `LLM_TIMEOUT_SEC=420`, `LLM_MAX_RETRIES=2`, and `LLM_NUM_PREDICT=3500`. Optional OpenAI-compatible keys stay empty unless a cloud provider is configured.
 
 ## Commands
 
