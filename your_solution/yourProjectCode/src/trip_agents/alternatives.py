@@ -190,38 +190,43 @@ def burden_score(relax: list[str], impact: dict[str, Any]) -> tuple:
 
 def hebrew_violations(world: World, scenario: dict[str, Any]) -> list[str]:
     from .catalog import destination_catalog
+    from .certificate import infeasibility_certificate, search_outcome
 
     lines = []
     reports = destination_catalog(world, scenario)
     feasible = search_plans(world, scenario, relax=[], limit=1)
     if feasible["feasible_found"]:
         return []
+    certificate = infeasibility_certificate(world, scenario)
+    outcome = search_outcome(certificate, feasible["feasible_found"])
     for row in reports:
         dest = row["destination"]
         name = world.destination(dest)["name"]
         if "abroad_only" in row["blockers"]:
             lines.append(f"{name} ({dest}) נפסל כי התרחיש דורש יעד בחו\"ל.")
         if row["passport_issues"]:
-            yael = next((t for t in scenario["travelers"] if t["id"] == "yael"), None)
-            if dest == "ATH" and yael:
-                lines.append(
-                    f"אתונה דורשת דרכון בתוקף לפחות 3 חודשים אחרי היציאה, והדרכון של יעל תקף עד {yael['passport_expires']}."
-                )
-            else:
-                lines.append(f"{name}: יש בעיית דרכון לאחד המטיילים לפי כללי החבילה.")
-    if not feasible["feasible_found"]:
-        budget_probe = search_plans(world, scenario, relax=["budget"], limit=3)
-        lon = [r for r in budget_probe["best"] if r["plan"]["destination"] == "LON"]
-        if lon:
-            best = lon[0]
+            issues = "; ".join(row["passport_issues"])
+            lines.append(f"{name}: בעיית דרכון לפי כללי החבילה ({issues}).")
+    for bound in certificate["destinations"]:
+        dest = bound["destination"]
+        name = world.destination(dest)["name"]
+        hard_blockers = [
+            b
+            for b in bound["blockers"]
+            if b in {"passport", "abroad_only", "no_transport_on_trip_dates", "no_legal_hotel", "destination not allowed"}
+        ]
+        if hard_blockers:
+            continue
+        if bound.get("budget_proven_infeasible"):
             lines.append(
-                f"לונדון אפשרית רק בחריגת תקציב: העלות שנמצאה {best['costs']['total']} מול תקציב {scenario['group_budget_ils']}."
+                f"{name} ({dest}) חסום בתקציב: רף תחתון {bound['lower_bound_before_activities']} "
+                f"לפני פעילויות מול תקציב {bound['group_budget_ils']}, "
+                f"חריגה של {bound['exceeds_budget_by']}."
             )
-        elif any(r["destination"] == "LON" and not r["blockers"] for r in reports):
-            lines.append("לא נמצאה תוכנית לונדון שעומדת בתקציב הקבוצתי ובתקרות האישיות במרחב החיפוש שנבדק.")
-    if not lines:
-        lines.append("לא נמצאה תוכנית שמקיימת את כל האילוצים הקשיחים במרחב החיפוש שנבדק.")
-    # unique preserve order
+    if outcome["unsuccessful_bounded_search"]:
+        lines.append("החיפוש המוגבל לא מצא תוכנית, אך תעודת הרף התחתון לא הוכיחה אי-היתכנות.")
+    elif not lines:
+        lines.append("לא נמצאה תוכנית שמקיימת את כל האילוצים הקשיחים.")
     out = []
     for line in lines:
         if line not in out:

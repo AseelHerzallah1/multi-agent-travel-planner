@@ -25,10 +25,9 @@ def check_plan(
     """Independent hard-constraint checker. Recomputes facts from raw fixtures."""
     fails: list[str] = []
     warns: list[str] = []
-    if relax is None:
-        relax_set = set(plan.get("relaxes") or [])
-    else:
-        relax_set = set(relax)
+    # Ordinary checks do not inherit plan.relaxes. Callers that evaluate an
+    # alternative must pass the declared relaxation list explicitly.
+    relax_set = set(relax or [])
     unknown_relax = relax_set - RELAX_KEYS
     if unknown_relax:
         _fail(fails, f"unknown relax keys: {sorted(unknown_relax)}")
@@ -58,6 +57,9 @@ def check_plan(
         _fail(fails, "abroad_only: destination must be abroad")
 
     ids = list(plan.get("traveler_ids") or roster)
+    if len(ids) != len(set(ids)):
+        dupes = sorted({tid for tid in ids if ids.count(tid) > 1})
+        _fail(fails, "duplicate traveler IDs: " + ", ".join(str(tid) for tid in dupes))
     for tid in ids:
         if tid not in tmap:
             _fail(fails, f"unknown traveler '{tid}'")
@@ -215,7 +217,10 @@ def check_plan(
         except Exception:
             _fail(fails, "invalid itinerary date")
             continue
-        days_seen.add(date.isoformat())
+        iso = date.isoformat()
+        if iso in days_seen:
+            _fail(fails, f"duplicate itinerary date {iso}")
+        days_seen.add(iso)
         if not (start <= date <= end):
             _fail(fails, f"itinerary date {date} is outside the trip")
         if "items" not in day:
@@ -295,6 +300,23 @@ def check_plan(
                 _fail(fails, f"budget.total {claimed} != recomputed {round(costs['total'])}")
         except (TypeError, ValueError):
             _fail(fails, f"budget.total is not numeric: {claimed}")
+        by_category = budget.get("by_category")
+        if by_category is not None:
+            if not isinstance(by_category, dict):
+                _fail(fails, "budget.by_category must be an object when provided")
+            else:
+                for key, claimed_cat in by_category.items():
+                    if key not in costs["by_category"]:
+                        _fail(fails, f"budget.by_category has unknown category '{key}'")
+                        continue
+                    try:
+                        if abs(float(claimed_cat) - costs["by_category"][key]) > 1:
+                            _fail(
+                                fails,
+                                f"budget.by_category.{key} {claimed_cat} != recomputed {round(costs['by_category'][key])}",
+                            )
+                    except (TypeError, ValueError):
+                        _fail(fails, f"budget.by_category.{key} is not numeric: {claimed_cat}")
 
     if costs["total"] > scenario["group_budget_ils"] and "budget" not in relax_set:
         _fail(fails, f"group budget exceeded: {round(costs['total'])} > {scenario['group_budget_ils']}")
@@ -306,7 +328,10 @@ def check_plan(
                 f"personal budget: {tid} cost {round(costs['per_traveler'][tid])} > cap {cap}",
             )
 
-    warns.extend(preference_warnings(world, scenario, plan, ids))
+    pref_warns, missing_tradeoffs = preference_warnings(world, scenario, plan, ids)
+    warns.extend(pref_warns)
+    for msg in missing_tradeoffs:
+        _fail(fails, msg)
     return _result(fails, warns, costs)
 
 
@@ -315,8 +340,9 @@ def preference_warnings(
     scenario: dict[str, Any],
     plan: dict[str, Any],
     ids: list[str] | None = None,
-) -> list[str]:
+) -> tuple[list[str], list[str]]:
     warns: list[str] = []
+    missing_tradeoffs: list[str] = []
     tmap = traveler_map(scenario)
     ids = ids or list(plan.get("traveler_ids") or all_traveler_ids(scenario))
     nature = {i: 0 for i in ids}
@@ -336,7 +362,7 @@ def preference_warnings(
     raw_tradeoffs = plan.get("tradeoffs") or []
     if not isinstance(raw_tradeoffs, list):
         raw_tradeoffs = []
-        warns.append("tradeoffs is not a list")
+        missing_tradeoffs.append("tradeoffs is not a list")
     tradeoff_ids = {row.get("traveler_id") for row in raw_tradeoffs if isinstance(row, dict) and row.get("traveler_id")}
     tradeoff_text = " ".join(
         f"{row.get('issue','')} {row.get('decision','')} {row.get('reason','')}"
@@ -349,12 +375,12 @@ def preference_warnings(
             msg = f"wish: {tid} asked for nature and has no nature activity"
             warns.append(msg)
             if tid not in tradeoff_ids and "טבע" not in tradeoff_text and "nature" not in tradeoff_text.lower():
-                warns.append(msg + " and no tradeoff records it")
+                missing_tradeoffs.append(msg + " and no tradeoff records it")
         if "חיי לילה" in wishes and night[tid] == 0:
             msg = f"wish: {tid} asked for nightlife and has no nightlife activity"
             warns.append(msg)
-            if tid not in tradeoff_ids:
-                warns.append(msg + " and no tradeoff records it")
+            if tid not in tradeoff_ids and "חיי לילה" not in tradeoff_text and "nightlife" not in tradeoff_text.lower():
+                missing_tradeoffs.append(msg + " and no tradeoff records it")
         if "שקט" in wishes:
             quiet_hotel = False
             for stay in plan.get("lodging") or []:
@@ -363,8 +389,11 @@ def preference_warnings(
                     if hotel and tid in (room.get("traveler_ids") or []) and hotel.get("quiet"):
                         quiet_hotel = True
             if not quiet_hotel:
-                warns.append(f"wish: {tid} asked for quiet lodging")
-    return warns
+                msg = f"wish: {tid} asked for quiet lodging"
+                warns.append(msg)
+                if tid not in tradeoff_ids and "שקט" not in tradeoff_text and "quiet" not in tradeoff_text.lower():
+                    missing_tradeoffs.append(msg + " and no tradeoff records it")
+    return warns, missing_tradeoffs
 
 
 def check_output(
@@ -379,7 +408,10 @@ def check_output(
     status = plan.get("status")
     details: dict[str, Any] = {}
     if status == "feasible":
-        result = check_plan(world, scenario, plan)
+        declared_relax = plan.get("relaxes") or []
+        if declared_relax:
+            fails.append("feasible plan must not declare relaxations: " + ", ".join(str(x) for x in declared_relax))
+        result = check_plan(world, scenario, plan, relax=[])
         fails.extend(result["fails"])
         warns.extend(result["warns"])
         details["feasible"] = result
@@ -455,6 +487,7 @@ def check_trace(trace: Any, status: str | None) -> dict[str, Any]:
     actions = {"propose", "veto", "revise", "approve", "escalate"}
     agents = set()
     last_step = 0
+    last_round = 0
     for n, event in enumerate(trace, 1):
         for key in ("step", "agent", "action", "summary", "round"):
             if key not in event:
@@ -464,6 +497,10 @@ def check_trace(trace: Any, status: str | None) -> dict[str, Any]:
         rnd = event.get("round")
         if not isinstance(rnd, int) or rnd < 1 or rnd > 3:
             fails.append(f"trace row {n} round {rnd} outside 1..3")
+        elif rnd < last_round:
+            fails.append(f"trace row {n} round {rnd} is not monotonic after round {last_round}")
+        else:
+            last_round = rnd
         step = event.get("step")
         if not isinstance(step, int) or step <= last_step:
             fails.append(f"trace row {n} step {step} is not strictly increasing")
@@ -481,6 +518,13 @@ def check_trace(trace: Any, status: str | None) -> dict[str, Any]:
         fails.append("feasible plan missing approve")
     if status == "feasible" and "escalate" in acts:
         warns.append("feasible plan contains escalate")
+    last = trace[-1] if isinstance(trace[-1], dict) else {}
+    if last.get("agent") != "travel_agent":
+        fails.append("final trace decision must belong to the Travel Agent")
+    if status == "feasible" and last.get("action") != "approve":
+        fails.append("feasible trace must end with a Travel Agent approve")
+    if status == "infeasible" and last.get("action") != "escalate":
+        fails.append("infeasible trace must end with a Travel Agent escalate")
     return {"ok": not fails, "fails": fails, "warns": warns}
 
 

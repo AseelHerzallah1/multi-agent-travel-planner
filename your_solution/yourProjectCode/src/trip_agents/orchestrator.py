@@ -17,6 +17,7 @@ from .alternatives import (
     public_alternatives,
 )
 from .assemble import public_plan
+from .certificate import infeasibility_certificate, search_outcome
 from .checker import check_output, check_plan, check_trace
 from .fixtures import World, load_scenario
 from .llm import LLMError
@@ -27,7 +28,7 @@ from .options import (
     materialize_candidate,
     transport_options,
 )
-from .search import budget_slate, preference_slate, search_plans
+from .search import search_plans, select_itinerary
 from .trace import TraceLog
 from .tradeoffs import ground_tradeoffs, preference_gaps
 
@@ -45,12 +46,16 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
     brief = destination_brief(world, scenario)
     open_dests = [row["destination"] for row in brief if not row["blockers"]]
     feasible_search = search_plans(world, scenario, relax=[], limit=8)
+    certificate = infeasibility_certificate(world, scenario)
+    outcome = search_outcome(certificate, feasible_search["feasible_found"])
     evidence["destination_brief"] = brief
     evidence["feasibility_search"] = {
         "examined": feasible_search["examined"],
         "feasible_found": feasible_search["feasible_found"],
         "note": feasible_search["note"],
     }
+    evidence["infeasibility_certificate"] = certificate
+    evidence["search_outcome"] = outcome
 
     if not open_dests or feasible_search["feasible_found"] == 0:
         try:
@@ -61,20 +66,41 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
             )
             evidence["llm_calls"].append(_call_meta(review))
             parsed = review["parsed"] if isinstance(review.get("parsed"), dict) else {}
-            blockers = [f"{row['destination']}: {', '.join(row['blockers'])}" for row in brief if row["blockers"]]
-            extra = []
-            if feasible_search["feasible_found"] == 0:
-                extra.append("checked skeleton search found 0 feasible plans under the original constraints")
+            llm_action = parsed.get("action") if parsed.get("action") in {"approve", "veto"} else "veto"
             trace.add(
                 "accessibility",
-                "veto",
-                "No destination satisfies every hard constraint. " + "; ".join(blockers + extra),
+                llm_action,
+                "LLM accessibility screen: " + (parsed.get("reason") or llm_action),
                 1,
             )
             evidence["accessibility_screen"] = parsed
         except LLMError as exc:
             evidence["accessibility_screen_error"] = str(exc)
-        return _escalate(world, scenario, trace, evidence, brief, feasible_search)
+        blockers = [f"{row['destination']}: {', '.join(row['blockers'])}" for row in brief if row["blockers"]]
+        if outcome["proven_infeasible"]:
+            trace.add(
+                "travel_agent",
+                "revise",
+                "Deterministic certificate proved infeasibility. " + "; ".join(certificate["reasons"] or blockers),
+                1,
+            )
+            return _escalate(world, scenario, trace, evidence, brief, feasible_search, round_no=1)
+        trace.add(
+            "travel_agent",
+            "revise",
+            "Bounded search found 0 feasible plans, but the lower-bound certificate did not prove infeasibility.",
+            1,
+        )
+        return {
+            "status": "agent_incomplete",
+            "plan": None,
+            "trace": trace.as_list(),
+            "check": None,
+            "evidence": evidence,
+            "agent_error": "unsuccessful_bounded_search",
+            "search": feasible_search,
+            "brief": brief,
+        }
 
     try:
         dest_call = travel_choose_destination(scenario, brief)
@@ -154,10 +180,6 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
             selections = i_parsed.get("selections") or []
             if not isinstance(selections, list):
                 selections = []
-            if slate_id == "budget" or not selections:
-                selections = budget_slate(world, scenario, dest, [t["id"] for t in scenario["travelers"]]) if slate_id == "budget" else (
-                    selections or preference_slate(world, scenario, dest, [t["id"] for t in scenario["travelers"]])
-                )
             action = "propose" if round_no == 1 else "revise"
             trace.add(
                 "itinerary",
@@ -165,6 +187,34 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
                 f"Proposed slate {slate_id} with {len(selections)} activity selections. {_english_reason(i_parsed.get('reason'))}",
                 round_no,
             )
+            chosen = select_itinerary(
+                world,
+                scenario,
+                dest=dest,
+                traveler_ids=[t["id"] for t in scenario["travelers"]],
+                outbound_id=outbound_id,
+                return_id=return_id,
+                lodging=lodging_row["lodging"],
+                specialist_selections=selections,
+                specialist_slate_id=slate_id,
+            )
+            selections = chosen["selections"]
+            evidence.setdefault("itinerary_ranking", []).append(
+                {
+                    "round": round_no,
+                    "specialist_slate": slate_id,
+                    "selected": chosen["name"],
+                    "kept_specialist": chosen["kept_specialist"],
+                    "ranked": chosen.get("ranked") or [],
+                }
+            )
+            if chosen["name"] != "specialist":
+                trace.add(
+                    "travel_agent",
+                    "revise",
+                    f"Deterministic itinerary ranking selected {chosen['name']} over the specialist slate after hard-constraint checks.",
+                    round_no,
+                )
 
             built = materialize_candidate(
                 world,
@@ -178,7 +228,7 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
             )
             plan = public_plan(built["plan"])
             plan["tradeoffs"] = ground_tradeoffs(world, scenario, plan)
-            checked = check_plan(world, scenario, plan)
+            checked = check_plan(world, scenario, plan, relax=[])
             last_plan, last_check = plan, checked
 
             a_call = accessibility_review(scenario, plan, checked)
@@ -188,11 +238,22 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
             hard_fail = not checked["ok"]
             # Independent checker wins: an LLM approve cannot override a hard violation,
             # and an LLM veto cannot block a checker-clean plan unless it cites a hard constraint.
+            if a_action in {"approve", "veto"}:
+                trace.add(
+                    "accessibility",
+                    a_action,
+                    "LLM accessibility decision: " + (parsed_access.get("reason") or a_action),
+                    round_no,
+                )
             if hard_fail:
-                veto_reason = "; ".join(checked["fails"][:4]) or parsed_access.get("reason") or "hard constraint veto"
-                trace.add("accessibility", "veto", veto_reason, round_no)
+                veto_reason = "; ".join(checked["fails"][:4]) or "hard constraint veto"
+                trace.add(
+                    "travel_agent",
+                    "revise",
+                    "Deterministic checker rejected the candidate: " + veto_reason,
+                    round_no,
+                )
                 if round_no < MAX_ROUNDS:
-                    trace.add("travel_agent", "revise", "Independent checker or accessibility veto requires a revision.", round_no + 1)
                     feedback = _feedback_from_fails(checked["fails"], a_call["parsed"])
                     evidence["rounds"].append({"round": round_no, "ok": False, "fails": checked["fails"]})
                     continue
@@ -201,12 +262,6 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
                     evidence.setdefault("discarded_llm_vetoes", []).append(
                         {"round": round_no, "reason": parsed_access.get("reason"), "vetoes": parsed_access.get("vetoes")}
                     )
-                trace.add(
-                    "accessibility",
-                    "approve",
-                    "Independent checker found no hard accessibility, diet, document, or budget violation.",
-                    round_no,
-                )
                 gaps = preference_gaps(world, scenario, plan)
                 quiet_fit = [
                     row["lodging_option_id"]
@@ -217,9 +272,9 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
                     trace.add(
                         "travel_agent",
                         "revise",
-                        "Checker passed, but Noa's quiet-lodging wish is unmet and a quiet legal option still fits the caps: "
+                        "Deterministic checker passed, but Noa's quiet-lodging wish is unmet and a quiet legal option still fits the caps: "
                         + ", ".join(quiet_fit[:4]),
-                        round_no + 1,
+                        round_no,
                     )
                     feedback = {
                         "transport": [],
@@ -244,12 +299,14 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
             evidence["llm_calls"].append(_call_meta(d_call))
             d_parsed = d_call["parsed"] if isinstance(d_call.get("parsed"), dict) else {}
             decision = d_parsed.get("decision")
-            if checked["ok"] and decision != "escalate":
+            if checked["ok"] and decision in {"accept", "approve"}:
                 # LLM cannot override a passing independent check into a silent hard-constraint relaxation.
+                # A coordinator decision of revise is not acceptance.
                 trace.add(
                     "travel_agent",
                     "approve",
-                    "Independent checker passed. " + _english_reason(d_parsed.get("reason") or "Candidate accepted."),
+                    "LLM Travel Agent accepted the candidate. Independent checker passed. "
+                    + _english_reason(d_parsed.get("reason") or "Candidate accepted."),
                     round_no,
                 )
                 output = check_output(world, scenario, plan)
@@ -263,9 +320,22 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
                     "evidence": evidence,
                     "agent_error": None,
                 }
+            if decision == "escalate" and outcome["proven_infeasible"]:
+                return _escalate(world, scenario, trace, evidence, brief, feasible_search, round_no=round_no)
             if round_no < MAX_ROUNDS:
-                trace.add("travel_agent", "revise", d_parsed.get("reason") or "Candidate not accepted.", round_no + 1)
-                feedback = _feedback_from_fails(checked["fails"], a_call["parsed"])
+                targets = d_parsed.get("revise_targets") or []
+                if not isinstance(targets, list):
+                    targets = []
+                trace.add(
+                    "travel_agent",
+                    "revise",
+                    "LLM Travel Agent requested revision"
+                    + (f" targeting {', '.join(str(t) for t in targets)}" if targets else "")
+                    + ". "
+                    + (_english_reason(d_parsed.get("reason")) or "Candidate not accepted."),
+                    round_no,
+                )
+                feedback = _feedback_from_targets(targets, checked["fails"], a_call["parsed"])
         except LLMError as exc:
             return _agent_error(scenario, trace, evidence, str(exc))
 
@@ -297,10 +367,26 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
             "agent_error": "rounds_exhausted_but_feasible_skeletons_exist",
             "feasible_search_best": feasible_search["best"][:3],
         }
-    return _escalate(world, scenario, trace, evidence, brief, feasible_search)
+    if outcome["proven_infeasible"]:
+        return _escalate(world, scenario, trace, evidence, brief, feasible_search, round_no=MAX_ROUNDS)
+    trace.add(
+        "travel_agent",
+        "escalate",
+        "Revision rounds ended without a checker-approved plan, and infeasibility was not proven.",
+        MAX_ROUNDS,
+    )
+    return {
+        "status": "agent_incomplete",
+        "plan": last_plan,
+        "trace": trace.as_list(),
+        "check": last_check,
+        "evidence": evidence,
+        "agent_error": "unsuccessful_bounded_search",
+        "search": feasible_search,
+    }
 
 
-def _escalate(world, scenario, trace, evidence, brief, feasible_search) -> dict[str, Any]:
+def _escalate(world, scenario, trace, evidence, brief, feasible_search, round_no: int = 1) -> dict[str, Any]:
     violated = hebrew_violations(world, scenario)
     alts = find_alternatives(world, scenario)
     public_alts = public_alternatives(alts)
@@ -309,13 +395,14 @@ def _escalate(world, scenario, trace, evidence, brief, feasible_search) -> dict[
     plan["alternatives"] = public_alts
     # keep impacts in evidence
     evidence["alternative_impacts"] = [a.get("_impact") for a in alts]
+    certificate = evidence.get("infeasibility_certificate") or infeasibility_certificate(world, scenario)
+    evidence["infeasibility_certificate"] = certificate
     trace.add(
-        "accessibility",
-        "veto",
-        "Checked search found no plan that satisfies every original hard constraint together.",
-        MAX_ROUNDS,
+        "travel_agent",
+        "escalate",
+        "Deterministic certificate proved infeasibility. Escalating to Noa with checked counterfactual alternatives.",
+        round_no,
     )
-    trace.add("travel_agent", "escalate", "Escalating to Noa with checked counterfactual alternatives.", MAX_ROUNDS)
     output_check = check_output(world, scenario, plan)
     return {
         "status": "infeasible",
@@ -353,6 +440,23 @@ def _call_meta(call: dict[str, Any]) -> dict[str, Any]:
         "parsed": call.get("parsed"),
         "raw": call.get("raw"),
     }
+
+
+def _feedback_from_targets(
+    targets: list[Any],
+    fails: list[str],
+    accessibility: dict[str, Any],
+) -> dict[str, list[str]]:
+    feedback = _feedback_from_fails(fails, accessibility)
+    allowed = {"transport", "budget", "itinerary", "accessibility"}
+    wanted = [str(t) for t in targets if str(t) in allowed]
+    if not wanted:
+        return feedback
+    note = "Travel Agent revise_targets requested a revision of: " + ", ".join(wanted)
+    narrowed = {key: [] for key in allowed}
+    for key in wanted:
+        narrowed[key] = list(feedback.get(key) or []) or [note]
+    return narrowed
 
 
 def _feedback_from_fails(fails: list[str], accessibility: dict[str, Any]) -> dict[str, list[str]]:

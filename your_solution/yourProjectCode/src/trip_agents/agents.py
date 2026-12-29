@@ -101,15 +101,19 @@ def itinerary_propose(scenario: dict[str, Any], options: dict[str, Any], feedbac
     )
 
 
+def accessibility_payload(scenario: dict[str, Any], plan: dict[str, Any], checks: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "scenario": _scenario_view(scenario),
+        "plan": plan,
+        "independent_check": {"ok": checks.get("ok"), "fails": checks.get("fails"), "warns": checks.get("warns")},
+    }
+
+
 def accessibility_review(scenario: dict[str, Any], plan: dict[str, Any], checks: dict[str, Any]) -> dict[str, Any]:
     return invoke(
         "accessibility",
         ACCESSIBILITY,
-        {
-            "scenario": _scenario_view(scenario),
-            "plan": plan,
-            "independent_check": {"ok": checks.get("ok"), "fails": checks.get("fails"), "warns": checks.get("warns")},
-        },
+        accessibility_payload(scenario, plan, checks),
     )
 
 

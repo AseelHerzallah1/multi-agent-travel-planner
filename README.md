@@ -20,3 +20,5 @@ pytest your_solution/yourProjectCode/tests
 ```
 
 Stage write-ups: `your_solution/stage1-single-agent/`, `stage2-team-design/`, `stage3-agents/`, `stage4-travel-agent/`. Scenario outputs: `your_solution/outputs/`. Code, demo outline, and evaluation: `your_solution/yourProjectCode/` and `your_solution/yourProjectCode/evidence/evaluation.md`.
+
+The saved scenario outputs are historical hybrid-system runs. Baseline improvements in the evaluation come from that complete system, including deterministic tools and the independent checker, not solely from the number of agents. After the later offline engineering pass, regenerating those artifacts requires live `python -m trip_agents run --all` plus a new isolated accessibility specialist call. Official Hebrew remains in fixture text and in required infeasible-output fields (`violated_constraints`, `question_for_human`).

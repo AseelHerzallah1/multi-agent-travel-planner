@@ -13,12 +13,18 @@ from .fixtures import World, list_scenario_ids, load_scenario
 from .io_util import write_json
 from .orchestrator import run_scenario
 from .agents import (
+    accessibility_payload,
     accessibility_review,
     budget_propose,
     itinerary_propose,
     transport_propose,
 )
-from .options import destination_brief, itinerary_options, lodging_options, transport_options
+from .options import (
+    isolated_accessibility_candidate,
+    itinerary_options,
+    lodging_options,
+    transport_options,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -80,8 +86,9 @@ def cmd_specialist(role: str, scenario_id: str, destination: str) -> int:
         payload = itinerary_options(world, scenario, destination, [t["id"] for t in scenario["travelers"]])
         call = itinerary_propose(scenario, payload)
     else:
-        payload = {"destination_brief": destination_brief(world, scenario)}
-        call = accessibility_review(scenario, {"destination": destination, "note": "isolated review of destination legality"}, {"ok": True, "fails": [], "warns": []})
+        candidate = isolated_accessibility_candidate(world, scenario, destination)
+        payload = accessibility_payload(scenario, candidate["plan"], candidate["check"])
+        call = accessibility_review(scenario, candidate["plan"], candidate["check"])
     out = {
         "role": role,
         "scenario_id": scenario_id,

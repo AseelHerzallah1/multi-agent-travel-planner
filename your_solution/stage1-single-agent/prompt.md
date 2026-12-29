@@ -1,9 +1,9 @@
-# שלב 1: הסוכן היחיד
+# Stage 1: the single agent
 
-## באיזה כלי ומודל בניתם
-Ollama מקומי, מודל `qwen2.5:7b`, temperature 0.1, `num_ctx=16384`. הסוכן היחיד מקבל את התרחיש ואת קבצי העולם במלואם, בלי כלים ובלי סוכנים נוספים.
+## Which tool and model you used
+Local Ollama, model `qwen2.5:7b`, temperature 0.1, `num_ctx=16384`. The single agent receives the scenario and the full world files, with no tools and no additional agents.
 
-## הפרומפט המלא של הסוכן
+## Full agent prompt
 
 System:
 ```
@@ -25,5 +25,5 @@ Do not wrap the JSON in markdown.
 
 User: JSON object with `task`, `scenario`, and `world` (`rules`, `transport`, `hotels`, `activities`).
 
-## על אילו תרחישים הרצתם
-s2 ("סוף שבוע עמוס") ו-s3 ("האותיות הקטנות"). הפלטים הגולמיים נשמרים תחת `runs/s2/` ו-`runs/s3/`.
+## Which scenarios you ran
+s2 ("A busy weekend") and s3 ("The fine print"). Raw outputs are stored under `runs/s2/` and `runs/s3/`.

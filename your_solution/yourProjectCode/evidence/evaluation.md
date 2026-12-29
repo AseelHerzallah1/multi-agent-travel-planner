@@ -2,7 +2,7 @@
 
 Date: 2026-12-28. Model for both systems: local Ollama `qwen2.5:7b`, `num_ctx=16384`. Cloud cost is not applicable. Token and latency figures below are measured from saved run artifacts.
 
-The baseline had no tools. The multi-agent system had fixture lookup, deterministic costing, an independent checker, and bounded search. Compute budgets are therefore not identical.
+The baseline had no tools. The submitted multi-agent results come from the complete hybrid system: four specialists, a Travel Agent coordinator, fixture lookup, deterministic costing and scheduling, an independent checker, and bounded search. The improvement over the baseline is therefore not attributable solely to the number of agents. Compute budgets are also not identical.
 
 ## Official scenarios s2 and s3
 
@@ -46,10 +46,14 @@ Checked skeleton search found 0 feasible plans under the original s4 constraints
 | budget | LON | 22185 | Extra group budget 5185 vs 17000 |
 | everyone_travels | ATH | 11160 | Yael left behind |
 
-Each alternative was rechecked with only its declared relaxation. The official validator checks alternative structure and constraints; it does not itself prove that the original trip is impossible. The infeasibility claim here rests on the bounded search plus destination blockers, not on a global optimality proof.
+Each alternative was rechecked with only its declared relaxation. The official validator checks alternative structure and constraints; it does not itself prove that the original trip is impossible. The historical s4 submission claimed infeasibility from bounded search plus destination blockers. A later offline certificate, derived from the same fixtures, shows that ETH is blocked by `abroad_only`, ATH is blocked by Yael's passport rule, and London's lower bound before activities is 21305 ILS, which exceeds the 17000 budget by 4305 ILS. That certificate was not used to rewrite the historical s4 output.
 
 ## Validator and tests
 
 - Official validator: `evidence/official_validator_20261228.txt` — all four scenarios passed.
 - Internal `python -m trip_agents check`: all four plans and traces passed.
 - `pytest your_solution/yourProjectCode/tests`: 16 passed.
+
+## Later offline engineering pass
+
+A later review pass hardened the checker, coordinator, infeasibility certificate, and itinerary ranking. It did not rerun baseline, specialist, or coordinator LLM commands, and it did not overwrite the historical outputs in `your_solution/outputs/` or the saved live traces. Those files remain evidence of the earlier hybrid runs. Regenerating submission artifacts after the code changes requires new live runs listed in the project README.

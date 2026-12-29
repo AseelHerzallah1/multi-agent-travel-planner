@@ -1,9 +1,9 @@
-# סוכן הנסיעות (Orchestrator)
+# Travel Agent (Orchestrator)
 
-## תפקיד
-טוען תרחיש וחבילה, מבקש הצעות מהמתמחים, מרכיב מועמד, מריץ בודק עצמאי, ומאשר או מסלים עד 3 סבבים.
+## Role
+Loads the scenario and package, requests specialist proposals, assembles a candidate, runs the independent checker, and approves or escalates within 3 rounds.
 
-## הוראות (הפרומפט המלא)
+## Instructions (full prompt)
 
 ```
 You are the Travel Agent (orchestrator). All specialist messages go through you.
@@ -25,14 +25,15 @@ Rules:
 - Destination ETH has no passport rule. Do not reject ETH because of Yael's passport date.
 ```
 
-## סדר עבודה ותלויות
-1. סינון יעדים לפי abroad_only, דרכון, תחבורה ביום, ומלון חוקי לדנה.
-2. אם אין שלד feasible בחיפוש המאומת — הסלמה עם חלופות.
-3. אחרת: בחירת יעד → transport → budget → itinerary → הרכבה ותזמון → accessibility + בודק.
-4. תחבורה לפני לינה ומסלול, כי שעת הגעה/יציאה קובעת חלונות פעילות.
+## Work order and dependencies
+1. Filter destinations by abroad_only, passport, transport on the trip days, and a hotel legal for Dana.
+2. If the verified skeleton search finds no feasible plan and the lower-bound certificate proves infeasibility, escalate with alternatives.
+3. Otherwise: choose destination → transport → budget → itinerary → assemble and schedule → accessibility + checker.
+4. Transport comes before lodging and itinerary, because arrival/departure times set activity windows.
+5. After the itinerary specialist proposes, deterministic ranking compares the specialist slate with preference, adaptive, and budget slates. A legal specialist slate is kept when it is close to the best ranked candidate.
 
-## איך הוא מנהל פסילות
-וטו או כשל בודק מחזיר משוב ממוקד לסוכן הרלוונטי בסבב הבא. מקסימום 3 סבבים. אישור מודל לא גובר על כשל קשיח. וטו של מודל על תוכנית שהבודק אישר אינו נרשם כפסילה קשיחה. אם בקשת השקט לא מולאה ויש מלון שקט שעדיין עומד בתקרות, הרכז מבקש תיקון. אם הסבבים נגמרו ויש שלד feasible בחיפוש, זו תקלת סוכן ולא הוכחת אי-היתכנות.
+## How it handles vetoes
+A checker failure or a real accessibility veto returns focused feedback to the relevant agent in the next round. Maximum 3 rounds. Model approval does not override a hard failure. A model veto on a checker-approved plan is not recorded as a hard rejection. A checker-generated rejection is recorded as a Travel Agent decision, not as a veto by an agent that did not issue it. A coordinator decision of `revise` is not treated as acceptance; `revise_targets` are respected. If the quiet wish is unmet and a quiet hotel still fits the caps, the coordinator requests a revision. If rounds end and search still found a feasible skeleton, that is an agent failure, not proof of infeasibility. Trace `round` values stay on the actual round.
 
-## איך הסוכנים מדברים
-אין ערוץ ישיר בין מתמחים. כל קריאה ותשובה נרשמות ב-trace עם `agent`, `action`, `summary`, `round`.
+## How the agents communicate
+There is no direct channel between specialists. Every call and reply is recorded in the trace with `agent`, `action`, `summary`, and `round`. Checker decisions and LLM decisions are distinguished in the summary text.

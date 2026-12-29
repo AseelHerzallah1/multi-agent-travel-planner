@@ -1,6 +1,6 @@
-# דיאגרמת הצוות
+# Team diagram
 
-הסוכנים לא מדברים זה עם זה. כל הצעה, וטו ותיקון עוברים דרך סוכן הנסיעות ונרשמים ב-trace.
+The agents do not talk to each other. Every proposal, veto, and revision goes through the Travel Agent and is recorded in the trace.
 
 ```mermaid
 flowchart TD

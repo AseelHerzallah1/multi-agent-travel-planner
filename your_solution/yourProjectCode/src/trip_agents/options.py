@@ -7,8 +7,9 @@ from .catalog import destination_catalog, legal_activities
 from .checker import check_plan
 from .fixtures import World, all_traveler_ids, traveler_map
 from .scheduler import pack_itinerary
-from .search import budget_slate, preference_slate, skeleton_lodgings
+from .search import budget_slate, preference_slate, select_itinerary, skeleton_lodgings
 from .timeutil import daterange
+from .tradeoffs import ground_tradeoffs
 
 
 def destination_brief(world: World, scenario: dict[str, Any]) -> list[dict[str, Any]]:
@@ -137,5 +138,90 @@ def materialize_candidate(
         days=packed["days"],
         tradeoffs=tradeoffs,
     )
-    checked = check_plan(world, scenario, public_plan(plan))
+    checked = check_plan(world, scenario, public_plan(plan), relax=[])
     return {"plan": plan, "packed": packed, "check": checked}
+
+
+def isolated_accessibility_candidate(
+    world: World,
+    scenario: dict[str, Any],
+    dest: str,
+) -> dict[str, Any]:
+    """Build a real candidate plan and run the independent checker for isolated review."""
+    ids = all_traveler_ids(scenario)
+    t_opts = transport_options(world, scenario, dest)
+    if not t_opts["outbound"] or not t_opts["return"]:
+        plan = {
+            "scenario_id": scenario["scenario_id"],
+            "status": "feasible",
+            "destination": dest,
+            "traveler_ids": ids,
+            "transport": [],
+            "lodging": [],
+            "days": [],
+            "documents": [],
+            "tradeoffs": [],
+            "budget": {"total": 0, "by_category": {}},
+        }
+        checked = check_plan(world, scenario, plan, relax=[])
+        return {"plan": plan, "check": checked, "destination": dest}
+    outbound_id = t_opts["outbound"][0]["id"]
+    return_id = t_opts["return"][0]["id"]
+    lodgings = lodging_options(world, scenario, dest, outbound_id, return_id)
+    lodging_row = next((row for row in lodgings if row.get("quiet") and row.get("fits_budget_and_caps")), None)
+    if lodging_row is None:
+        lodging_row = next((row for row in lodgings if row.get("fits_budget_and_caps")), None)
+    if lodging_row is None:
+        lodging_row = next((row for row in lodgings if row.get("hard_ok_ignoring_budget")), lodgings[0] if lodgings else None)
+    if lodging_row is None:
+        plan = {
+            "scenario_id": scenario["scenario_id"],
+            "status": "feasible",
+            "destination": dest,
+            "traveler_ids": ids,
+            "transport": [
+                {"transport_id": outbound_id, "date": scenario["trip"]["start_date"], "traveler_ids": ids},
+                {"transport_id": return_id, "date": scenario["trip"]["end_date"], "traveler_ids": ids},
+            ],
+            "lodging": [],
+            "days": [],
+            "documents": [],
+            "tradeoffs": [],
+            "budget": {"total": 0, "by_category": {}},
+        }
+        checked = check_plan(world, scenario, plan, relax=[])
+        return {"plan": plan, "check": checked, "destination": dest}
+    chosen = select_itinerary(
+        world,
+        scenario,
+        dest=dest,
+        traveler_ids=ids,
+        outbound_id=outbound_id,
+        return_id=return_id,
+        lodging=lodging_row["lodging"],
+        specialist_slate_id="preference",
+    )
+    selections = chosen["selections"]
+    built = materialize_candidate(
+        world,
+        scenario,
+        dest=dest,
+        outbound_id=outbound_id,
+        return_id=return_id,
+        lodging=lodging_row["lodging"],
+        selections=selections,
+        tradeoffs=[],
+        traveler_ids=ids,
+    )
+    plan = public_plan(built["plan"])
+    plan["tradeoffs"] = ground_tradeoffs(world, scenario, plan)
+    checked = check_plan(world, scenario, plan, relax=[])
+    return {
+        "plan": plan,
+        "check": checked,
+        "destination": dest,
+        "outbound_id": outbound_id,
+        "return_id": return_id,
+        "lodging_option_id": lodging_row["lodging_option_id"],
+        "itinerary_selection": chosen["name"],
+    }

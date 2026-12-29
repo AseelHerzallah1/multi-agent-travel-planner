@@ -1,24 +1,24 @@
 # itinerary
 
-## תפקיד
-בוחר פעילויות מהחבילה, כולל פיצול קבוצה ופשרות רכות.
+## Role
+Chooses activities from the package, including group splits and soft tradeoffs.
 
-## קלט
-יעד, קטלוג פעילויות חוקיות לפי תאריך, slates מוכנים `budget`/`preference`.
+## Input
+Destination, catalog of legal activities by date, prepared `budget`/`preference` slates.
 
-## פלט
+## Output
 `slate_id`, `selections`, `tradeoffs`, `reason`.
 
-## כלים ונתונים
-`activities.json` מסונן ליום, מדרגות וצמחונות. מתזמן דטרמיניסטי משבץ שעות.
+## Tools and data
+`activities.json` filtered by day, steps, and vegetarian rules. A deterministic scheduler assigns hours.
 
-## מה אסור לו
-לא ממציא פעילות או שעות מחוץ לפתיחה. העדפה רכה אינה וטו.
+## What it must not do
+Does not invent an activity or hours outside opening times. A soft preference is not a veto.
 
-## וטו
-רק על מזהה או שיבוץ לא חוקי, לא על ויתור העדפה.
+## Veto
+Only for an illegal ID or assignment, not for giving up a preference.
 
-## הפרומפט
+## Prompt
 ```
 You are the Itinerary & Preferences specialist. Choose a slate of fixture activities.
 You may split the group. Soft wishes: nature/quiet for Noa, nightlife for Itai. Do not schedule illegal activities.
