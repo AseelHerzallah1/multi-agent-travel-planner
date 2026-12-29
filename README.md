@@ -6,7 +6,7 @@ A hybrid AI planning system that coordinates four specialized agents through a c
 
 Developed by Aseel Herzallah for **Place-IL Academy — Quest #2: The Trip Quest**. Built with Python and Ollama (`qwen2.5:7b`), with optional OpenAI-compatible model support.
 
-[Architecture](#architecture) · [Results](#evaluation) · [Infeasibility case study](#case-study-proving-infeasibility) · [Quickstart](#quickstart) · [Submission artifacts](#submission-artifacts)
+[Live demo](https://aseelherzallah1.github.io/multi-agent-travel-planner/demo/) · [Architecture](#architecture) · [Results](#evaluation) · [Infeasibility case study](#case-study-proving-infeasibility) · [Quickstart](#quickstart) · [Visual Demo](#visual-demo) · [Submission artifacts](#submission-artifacts)
 
 ## The problem
 
@@ -167,6 +167,18 @@ python -m trip_agents run --all
 ```
 
 Successful live runs write validated plan/trace pairs and timestamped evidence. Preserve the submitted outputs before regenerating them if you want to retain the exact published version. See the [project code guide](your_solution/yourProjectCode/README.md) for baseline and individual specialist commands.
+
+## Visual Demo
+
+A read-only dashboard for the recorded plans, traces, and run evidence is in [`demo/index.html`](demo/index.html). The published page is [https://aseelherzallah1.github.io/multi-agent-travel-planner/demo/](https://aseelherzallah1.github.io/multi-agent-travel-planner/demo/).
+
+To run it locally from the repository root:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [http://127.0.0.1:8000/demo/](http://127.0.0.1:8000/demo/). The page loads the saved scenario outputs only; it does not call a model.
 
 ## Submission artifacts
 
