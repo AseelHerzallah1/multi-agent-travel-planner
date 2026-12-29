@@ -17,7 +17,7 @@ from .alternatives import (
     public_alternatives,
 )
 from .assemble import public_plan
-from .certificate import infeasibility_certificate, search_outcome
+from .certificate import infeasibility_certificate, proven_impossible_destinations, search_outcome
 from .checker import check_output, check_plan, check_trace
 from .fixtures import World, load_scenario
 from .llm import LLMError
@@ -44,11 +44,13 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
     trace.add("travel_agent", "propose", "Loaded scenario and fixture world; requesting specialist proposals.", 1)
 
     brief = destination_brief(world, scenario)
-    open_dests = [row["destination"] for row in brief if not row["blockers"]]
-    feasible_search = search_plans(world, scenario, relax=[], limit=8)
     certificate = infeasibility_certificate(world, scenario)
+    impossible = set(proven_impossible_destinations(certificate))
+    open_dests = [row["destination"] for row in brief if not row["blockers"] and row["destination"] not in impossible]
+    feasible_search = search_plans(world, scenario, relax=[], limit=8)
     outcome = search_outcome(certificate, feasible_search["feasible_found"])
     evidence["destination_brief"] = brief
+    evidence["certificate_excluded_destinations"] = sorted(impossible)
     evidence["feasibility_search"] = {
         "examined": feasible_search["examined"],
         "feasible_found": feasible_search["feasible_found"],
@@ -61,8 +63,17 @@ def run_scenario(scenario_id: str, world: World | None = None) -> dict[str, Any]
         try:
             review = accessibility_review(
                 scenario,
-                {"destination_brief": brief, "note": "pre-planning compliance screen"},
-                {"ok": False, "fails": [b for row in brief for b in row["blockers"]], "warns": []},
+                {
+                    "destination_brief": brief,
+                    "infeasibility_certificate": certificate,
+                    "certificate_excluded_destinations": sorted(impossible),
+                    "note": "pre-planning compliance screen",
+                },
+                {
+                    "ok": False,
+                    "fails": [b for row in brief for b in row["blockers"]] + list(certificate.get("reasons") or []),
+                    "warns": [],
+                },
             )
             evidence["llm_calls"].append(_call_meta(review))
             parsed = review["parsed"] if isinstance(review.get("parsed"), dict) else {}

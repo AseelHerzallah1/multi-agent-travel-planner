@@ -1,0 +1,1511 @@
+{
+  "status": "infeasible",
+  "plan": {
+    "scenario_id": "s4",
+    "status": "infeasible",
+    "violated_constraints": [
+      "אילת (ETH) נפסל כי התרחיש דורש יעד בחו\"ל.",
+      "אתונה: בעיית דרכון לפי כללי החבילה (yael passport expires 2027-05-20, needs 2027-06-11).",
+      "לונדון (LON) חסום בתקציב: רף תחתון 21305 לפני פעילויות מול תקציב 17000, חריגה של 4305."
+    ],
+    "question_for_human": "נועה, לא נמצאה תוכנית שמקיימת את כל האילוצים יחד. איזו חלופה לאשר: חידוש דרכון כדי לאפשר ATH בעלות 14485; יעד בארץ ETH בעלות 9815; חריגת תקציב של כ-5185 ש\"ח עבור LON בעלות 22185; יציאה בלי yael ליעד ATH בעלות 11160?",
+    "alternatives": [
+      {
+        "scenario_id": "s4",
+        "status": "feasible",
+        "destination": "ATH",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ],
+        "transport": [
+          {
+            "transport_id": "T-ATH-F1",
+            "date": "2027-03-07",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-ATH-R1",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ATH-2",
+            "check_in": "2027-03-07",
+            "check_out": "2027-03-11",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "days": [
+          {
+            "date": "2027-03-07",
+            "items": [
+              {
+                "activity_id": "A-ATH-08",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-08",
+            "items": [
+              {
+                "activity_id": "A-ATH-04",
+                "start": "09:00",
+                "end": "11:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ATH-06",
+                "start": "12:00",
+                "end": "13:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-09",
+            "items": []
+          },
+          {
+            "date": "2027-03-10",
+            "items": []
+          },
+          {
+            "date": "2027-03-11",
+            "items": []
+          }
+        ],
+        "documents": [],
+        "tradeoffs": [
+          {
+            "traveler_id": "noa",
+            "issue": "quiet lodging preference",
+            "decision": "lodging in H-ATH-2",
+            "reason": "נועה asked for quiet lodging, and H-ATH-2 is not marked quiet in hotels.json. The hotel was kept because it is legal for Dana's step limit and the applicable budgets."
+          }
+        ],
+        "budget": {
+          "total": 14485,
+          "by_category": {
+            "transport": 6500,
+            "lodging": 6160,
+            "activities": 1200,
+            "documents": 0,
+            "local_transport": 625
+          }
+        },
+        "relaxes": [
+          "passport"
+        ]
+      },
+      {
+        "scenario_id": "s4",
+        "status": "feasible",
+        "destination": "ETH",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ],
+        "transport": [
+          {
+            "transport_id": "T-ETH-B1",
+            "date": "2027-03-07",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-ETH-B2",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-07",
+            "check_out": "2027-03-11",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "days": [
+          {
+            "date": "2027-03-07",
+            "items": [
+              {
+                "activity_id": "A-ETH-07",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-08",
+            "items": [
+              {
+                "activity_id": "A-ETH-01",
+                "start": "08:30",
+                "end": "11:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-ETH-06",
+                "start": "12:00",
+                "end": "13:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-09",
+            "items": []
+          },
+          {
+            "date": "2027-03-10",
+            "items": []
+          },
+          {
+            "date": "2027-03-11",
+            "items": []
+          }
+        ],
+        "documents": [],
+        "tradeoffs": [
+          {
+            "traveler_id": "noa",
+            "issue": "quiet lodging preference",
+            "decision": "lodging in H-ETH-2",
+            "reason": "נועה asked for quiet lodging, and H-ETH-2 is not marked quiet in hotels.json. The hotel was kept because it is legal for Dana's step limit and the applicable budgets."
+          }
+        ],
+        "budget": {
+          "total": 9815,
+          "by_category": {
+            "transport": 1200,
+            "lodging": 7600,
+            "activities": 1015,
+            "documents": 0,
+            "local_transport": 0
+          }
+        },
+        "relaxes": [
+          "abroad_only"
+        ]
+      },
+      {
+        "scenario_id": "s4",
+        "status": "feasible",
+        "destination": "LON",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ],
+        "transport": [
+          {
+            "transport_id": "T-LON-F2",
+            "date": "2027-03-07",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "transport_id": "T-LON-R2",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-LON-3",
+            "check_in": "2027-03-07",
+            "check_out": "2027-03-11",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "days": [
+          {
+            "date": "2027-03-07",
+            "items": [
+              {
+                "activity_id": "A-LON-08",
+                "start": "20:00",
+                "end": "22:30",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-08",
+            "items": [
+              {
+                "activity_id": "A-LON-04",
+                "start": "06:00",
+                "end": "09:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "activity_id": "A-LON-05",
+                "start": "12:00",
+                "end": "13:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-09",
+            "items": []
+          },
+          {
+            "date": "2027-03-10",
+            "items": []
+          },
+          {
+            "date": "2027-03-11",
+            "items": []
+          }
+        ],
+        "documents": [
+          {
+            "doc_id": "DOC-UK-ETA",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ],
+        "tradeoffs": [
+          {
+            "traveler_id": "noa",
+            "issue": "quiet lodging preference",
+            "decision": "lodging in H-LON-3",
+            "reason": "נועה asked for quiet lodging, and H-LON-3 is not marked quiet in hotels.json. The hotel was kept because it is legal for Dana's step limit and the applicable budgets."
+          }
+        ],
+        "budget": {
+          "total": 22185,
+          "by_category": {
+            "transport": 13500,
+            "lodging": 5680,
+            "activities": 880,
+            "documents": 375,
+            "local_transport": 1750
+          }
+        },
+        "relaxes": [
+          "budget"
+        ]
+      },
+      {
+        "scenario_id": "s4",
+        "status": "feasible",
+        "destination": "ATH",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran"
+        ],
+        "transport": [
+          {
+            "transport_id": "T-ATH-F1",
+            "date": "2027-03-07",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          },
+          {
+            "transport_id": "T-ATH-R1",
+            "date": "2027-03-11",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran"
+            ]
+          }
+        ],
+        "lodging": [
+          {
+            "hotel_id": "H-ATH-2",
+            "check_in": "2027-03-07",
+            "check_out": "2027-03-11",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "days": [
+          {
+            "date": "2027-03-07",
+            "items": [
+              {
+                "activity_id": "A-ATH-08",
+                "start": "20:30",
+                "end": "23:30",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-08",
+            "items": [
+              {
+                "activity_id": "A-ATH-04",
+                "start": "09:00",
+                "end": "11:00",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "activity_id": "A-ATH-06",
+                "start": "12:00",
+                "end": "13:30",
+                "traveler_ids": [
+                  "noa",
+                  "dana",
+                  "itai",
+                  "ran"
+                ]
+              }
+            ]
+          },
+          {
+            "date": "2027-03-09",
+            "items": []
+          },
+          {
+            "date": "2027-03-10",
+            "items": []
+          },
+          {
+            "date": "2027-03-11",
+            "items": []
+          }
+        ],
+        "documents": [],
+        "tradeoffs": [
+          {
+            "traveler_id": "noa",
+            "issue": "quiet lodging preference",
+            "decision": "lodging in H-ATH-2",
+            "reason": "נועה asked for quiet lodging, and H-ATH-2 is not marked quiet in hotels.json. The hotel was kept because it is legal for Dana's step limit and the applicable budgets."
+          }
+        ],
+        "budget": {
+          "total": 11160,
+          "by_category": {
+            "transport": 5200,
+            "lodging": 4480,
+            "activities": 980,
+            "documents": 0,
+            "local_transport": 500
+          }
+        },
+        "relaxes": [
+          "everyone_travels"
+        ]
+      }
+    ]
+  },
+  "trace": [
+    {
+      "step": 1,
+      "agent": "travel_agent",
+      "action": "propose",
+      "summary": "Loaded scenario and fixture world; requesting specialist proposals.",
+      "round": 1
+    },
+    {
+      "step": 2,
+      "agent": "accessibility",
+      "action": "veto",
+      "summary": "LLM accessibility screen: The plan includes destinations that are blocked by the 'abroad_only' rule, a traveler's passport expires before the trip, and the budget for one destination exceeds the group budget. These issues need to be addressed before the plan can be approved.",
+      "round": 1
+    },
+    {
+      "step": 3,
+      "agent": "travel_agent",
+      "action": "revise",
+      "summary": "Deterministic certificate proved infeasibility. ETH blocked by abroad_only; ATH blocked by passport; LON lower bound 21305 exceeds budget 17000 by 4305",
+      "round": 1
+    },
+    {
+      "step": 4,
+      "agent": "travel_agent",
+      "action": "escalate",
+      "summary": "Deterministic certificate proved infeasibility. Escalating to Noa with checked counterfactual alternatives.",
+      "round": 1
+    }
+  ],
+  "check": {
+    "ok": true,
+    "fails": [],
+    "warns": [],
+    "details": {
+      "alternatives": [
+        {
+          "index": 1,
+          "relaxes": [
+            "passport"
+          ],
+          "passes_with_declared_relaxation": true,
+          "fails_without_relaxation": true,
+          "with_relax": {
+            "ok": true,
+            "fails": [],
+            "warns": [
+              "wish: noa asked for quiet lodging"
+            ],
+            "costs": {
+              "total": 14485,
+              "by_category": {
+                "transport": 6500,
+                "lodging": 6160,
+                "activities": 1200,
+                "documents": 0,
+                "local_transport": 625
+              },
+              "per_traveler": {
+                "noa": 2765,
+                "dana": 2765,
+                "itai": 3425,
+                "ran": 2765,
+                "yael": 2765
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "dana"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                },
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                },
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "itai"
+                  ],
+                  "room_total": 1680,
+                  "share_each": 1680.0
+                }
+              ]
+            },
+            "costs_raw": {
+              "total": 14485.0,
+              "by_category": {
+                "transport": 6500.0,
+                "lodging": 6160.0,
+                "activities": 1200.0,
+                "documents": 0.0,
+                "local_transport": 625.0
+              },
+              "per_traveler": {
+                "noa": 2765.0,
+                "dana": 2765.0,
+                "itai": 3425.0,
+                "ran": 2765.0,
+                "yael": 2765.0
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "dana"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                },
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                },
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "itai"
+                  ],
+                  "room_total": 1680,
+                  "share_each": 1680.0
+                }
+              ],
+              "nights": 4,
+              "required_documents": []
+            }
+          },
+          "without_relax_fails": [
+            "passport: yael expires 2027-05-20, ATH requires validity through 2027-06-11"
+          ]
+        },
+        {
+          "index": 2,
+          "relaxes": [
+            "abroad_only"
+          ],
+          "passes_with_declared_relaxation": true,
+          "fails_without_relaxation": true,
+          "with_relax": {
+            "ok": true,
+            "fails": [],
+            "warns": [
+              "wish: noa asked for quiet lodging"
+            ],
+            "costs": {
+              "total": 9815,
+              "by_category": {
+                "transport": 1200,
+                "lodging": 7600,
+                "activities": 1015,
+                "documents": 0,
+                "local_transport": 0
+              },
+              "per_traveler": {
+                "noa": 1825,
+                "dana": 1825,
+                "itai": 2515,
+                "ran": 1825,
+                "yael": 1825
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-ETH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "dana"
+                  ],
+                  "room_total": 2800,
+                  "share_each": 1400.0
+                },
+                {
+                  "hotel_id": "H-ETH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ],
+                  "room_total": 2800,
+                  "share_each": 1400.0
+                },
+                {
+                  "hotel_id": "H-ETH-2",
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "itai"
+                  ],
+                  "room_total": 2000,
+                  "share_each": 2000.0
+                }
+              ]
+            },
+            "costs_raw": {
+              "total": 9815.0,
+              "by_category": {
+                "transport": 1200.0,
+                "lodging": 7600.0,
+                "activities": 1015.0,
+                "documents": 0.0,
+                "local_transport": 0.0
+              },
+              "per_traveler": {
+                "noa": 1825.0,
+                "dana": 1825.0,
+                "itai": 2515.0,
+                "ran": 1825.0,
+                "yael": 1825.0
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-ETH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "dana"
+                  ],
+                  "room_total": 2800,
+                  "share_each": 1400.0
+                },
+                {
+                  "hotel_id": "H-ETH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ],
+                  "room_total": 2800,
+                  "share_each": 1400.0
+                },
+                {
+                  "hotel_id": "H-ETH-2",
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "itai"
+                  ],
+                  "room_total": 2000,
+                  "share_each": 2000.0
+                }
+              ],
+              "nights": 4,
+              "required_documents": []
+            }
+          },
+          "without_relax_fails": [
+            "abroad_only: destination must be abroad"
+          ]
+        },
+        {
+          "index": 3,
+          "relaxes": [
+            "budget"
+          ],
+          "passes_with_declared_relaxation": true,
+          "fails_without_relaxation": true,
+          "with_relax": {
+            "ok": true,
+            "fails": [],
+            "warns": [
+              "wish: noa asked for quiet lodging"
+            ],
+            "costs": {
+              "total": 22185,
+              "by_category": {
+                "transport": 13500,
+                "lodging": 5680,
+                "activities": 880,
+                "documents": 375,
+                "local_transport": 1750
+              },
+              "per_traveler": {
+                "noa": 4315,
+                "dana": 4315,
+                "itai": 4925,
+                "ran": 4315,
+                "yael": 4315
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-LON-3",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "dana"
+                  ],
+                  "room_total": 2080,
+                  "share_each": 1040.0
+                },
+                {
+                  "hotel_id": "H-LON-3",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ],
+                  "room_total": 2080,
+                  "share_each": 1040.0
+                },
+                {
+                  "hotel_id": "H-LON-3",
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "itai"
+                  ],
+                  "room_total": 1520,
+                  "share_each": 1520.0
+                }
+              ]
+            },
+            "costs_raw": {
+              "total": 22185.0,
+              "by_category": {
+                "transport": 13500.0,
+                "lodging": 5680.0,
+                "activities": 880.0,
+                "documents": 375.0,
+                "local_transport": 1750.0
+              },
+              "per_traveler": {
+                "noa": 4315.0,
+                "dana": 4315.0,
+                "itai": 4925.0,
+                "ran": 4315.0,
+                "yael": 4315.0
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-LON-3",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "dana"
+                  ],
+                  "room_total": 2080,
+                  "share_each": 1040.0
+                },
+                {
+                  "hotel_id": "H-LON-3",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "ran",
+                    "yael"
+                  ],
+                  "room_total": 2080,
+                  "share_each": 1040.0
+                },
+                {
+                  "hotel_id": "H-LON-3",
+                  "room_type": "single",
+                  "traveler_ids": [
+                    "itai"
+                  ],
+                  "room_total": 1520,
+                  "share_each": 1520.0
+                }
+              ],
+              "nights": 4,
+              "required_documents": [
+                "DOC-UK-ETA"
+              ]
+            }
+          },
+          "without_relax_fails": [
+            "group budget exceeded: 22185 > 17000"
+          ]
+        },
+        {
+          "index": 4,
+          "relaxes": [
+            "everyone_travels"
+          ],
+          "passes_with_declared_relaxation": true,
+          "fails_without_relaxation": true,
+          "with_relax": {
+            "ok": true,
+            "fails": [],
+            "warns": [
+              "wish: noa asked for quiet lodging"
+            ],
+            "costs": {
+              "total": 11160,
+              "by_category": {
+                "transport": 5200,
+                "lodging": 4480,
+                "activities": 980,
+                "documents": 0,
+                "local_transport": 500
+              },
+              "per_traveler": {
+                "noa": 2765,
+                "dana": 2765,
+                "itai": 2865,
+                "ran": 2765
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "dana",
+                    "itai"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                },
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "ran"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                }
+              ]
+            },
+            "costs_raw": {
+              "total": 11160.0,
+              "by_category": {
+                "transport": 5200.0,
+                "lodging": 4480.0,
+                "activities": 980.0,
+                "documents": 0.0,
+                "local_transport": 500.0
+              },
+              "per_traveler": {
+                "noa": 2765.0,
+                "dana": 2765.0,
+                "itai": 2865.0,
+                "ran": 2765.0
+              },
+              "lodging_shares": [
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "dana",
+                    "itai"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                },
+                {
+                  "hotel_id": "H-ATH-2",
+                  "room_type": "double",
+                  "traveler_ids": [
+                    "noa",
+                    "ran"
+                  ],
+                  "room_total": 2240,
+                  "share_each": 1120.0
+                }
+              ],
+              "nights": 4,
+              "required_documents": []
+            }
+          },
+          "without_relax_fails": [
+            "everyone_travels: missing yael"
+          ]
+        }
+      ]
+    }
+  },
+  "trace_check": {
+    "ok": true,
+    "fails": [],
+    "warns": []
+  },
+  "evidence": {
+    "llm_calls": [
+      {
+        "agent": "accessibility",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 96.116,
+        "usage": {
+          "prompt_tokens": 1766,
+          "completion_tokens": 351,
+          "total_tokens": 2117,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "action": "veto",
+          "vetoes": [
+            {
+              "constraint": "abroad_only",
+              "evidence": "The plan includes destinations (ATH and LON) that are blocked by the 'abroad_only' rule.",
+              "travelers": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ],
+              "revision": "Remove destinations that are blocked by the 'abroad_only' rule."
+            },
+            {
+              "constraint": "passport",
+              "evidence": "Traveler Yael's passport expires on 2027-05-20, which is before the trip end date of 2027-03-11.",
+              "travelers": [
+                "yael"
+              ],
+              "revision": "Ensure that all travelers have valid passports for the duration of the trip."
+            },
+            {
+              "constraint": "LON lower bound 21305 exceeds budget 17000 by 4305",
+              "evidence": "The lower bound for the LON destination exceeds the group budget by 4305 ILS.",
+              "travelers": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ],
+              "revision": "Reduce the budget for the LON destination or find a more affordable hotel."
+            }
+          ],
+          "objections": [],
+          "reason": "The plan includes destinations that are blocked by the 'abroad_only' rule, a traveler's passport expires before the trip, and the budget for one destination exceeds the group budget. These issues need to be addressed before the plan can be approved."
+        },
+        "raw": "{\n  \"action\": \"veto\",\n  \"vetoes\": [\n    {\n      \"constraint\": \"abroad_only\",\n      \"evidence\": \"The plan includes destinations (ATH and LON) that are blocked by the 'abroad_only' rule.\",\n      \"travelers\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"],\n      \"revision\": \"Remove destinations that are blocked by the 'abroad_only' rule.\"\n    },\n    {\n      \"constraint\": \"passport\",\n      \"evidence\": \"Traveler Yael's passport expires on 2027-05-20, which is before the trip end date of 2027-03-11.\",\n      \"travelers\": [\"yael\"],\n      \"revision\": \"Ensure that all travelers have valid passports for the duration of the trip.\"\n    },\n    {\n      \"constraint\": \"LON lower bound 21305 exceeds budget 17000 by 4305\",\n      \"evidence\": \"The lower bound for the LON destination exceeds the group budget by 4305 ILS.\",\n      \"travelers\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"],\n      \"revision\": \"Reduce the budget for the LON destination or find a more affordable hotel.\"\n    }\n  ],\n  \"objections\": [],\n  \"reason\": \"The plan includes destinations that are blocked by the 'abroad_only' rule, a traveler's passport expires before the trip, and the budget for one destination exceeds the group budget. These issues need to be addressed before the plan can be approved.\"\n}"
+      }
+    ],
+    "rounds": [],
+    "destination_brief": [
+      {
+        "destination": "ETH",
+        "name": "אילת",
+        "abroad": false,
+        "blockers": [
+          "abroad_only"
+        ],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-ETH-F1",
+          "T-ETH-F2",
+          "T-ETH-B1"
+        ],
+        "return_ids": [
+          "T-ETH-R1",
+          "T-ETH-R2",
+          "T-ETH-B2"
+        ],
+        "legal_hotels": [
+          "H-ETH-1",
+          "H-ETH-2"
+        ]
+      },
+      {
+        "destination": "ATH",
+        "name": "אתונה",
+        "abroad": true,
+        "blockers": [
+          "passport"
+        ],
+        "passport_issues": [
+          "yael passport expires 2027-05-20, needs 2027-06-11"
+        ],
+        "outbound_ids": [
+          "T-ATH-F1",
+          "T-ATH-F2"
+        ],
+        "return_ids": [
+          "T-ATH-R1",
+          "T-ATH-R2"
+        ],
+        "legal_hotels": [
+          "H-ATH-2"
+        ]
+      },
+      {
+        "destination": "LON",
+        "name": "לונדון",
+        "abroad": true,
+        "blockers": [],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-LON-F1",
+          "T-LON-F2"
+        ],
+        "return_ids": [
+          "T-LON-R1",
+          "T-LON-R2"
+        ],
+        "legal_hotels": [
+          "H-LON-1",
+          "H-LON-3"
+        ]
+      }
+    ],
+    "certificate_excluded_destinations": [
+      "ATH",
+      "ETH",
+      "LON"
+    ],
+    "feasibility_search": {
+      "examined": 256,
+      "feasible_found": 0,
+      "note": "Search covers legal destinations, traveler subsets when allowed, operating transport pairs, bounded room packings, and preference/budget slates. Ranking uses preference coverage, variety, participation, usable days, and cost. It is not a claim of global optimality over every activity combination."
+    },
+    "infeasibility_certificate": {
+      "proven_infeasible": true,
+      "status": "proven_infeasible",
+      "open_destinations_within_lower_bound": [],
+      "unproven_destinations": [],
+      "reasons": [
+        "ETH blocked by abroad_only",
+        "ATH blocked by passport",
+        "LON lower bound 21305 exceeds budget 17000 by 4305"
+      ],
+      "destinations": [
+        {
+          "destination": "ETH",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "nights": 4,
+          "days": 5,
+          "components": {
+            "transport": 1200,
+            "lodging": 5040.0,
+            "local_transport": 0.0,
+            "documents": 0.0,
+            "activities": 0.0
+          },
+          "lodging_hotel_id": "H-ETH-2+H-ETH-3",
+          "lower_bound_before_activities": 6240,
+          "group_budget_ils": 17000,
+          "exceeds_budget_by": 0,
+          "budget_proven_infeasible": false,
+          "blockers": [
+            "abroad_only"
+          ],
+          "passport_issues": [],
+          "complete": true
+        },
+        {
+          "destination": "ATH",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "nights": 4,
+          "days": 5,
+          "components": {
+            "transport": 6500,
+            "lodging": 4080.0,
+            "local_transport": 625.0,
+            "documents": 0.0,
+            "activities": 0.0
+          },
+          "lodging_hotel_id": "H-ATH-2+H-ATH-3",
+          "lower_bound_before_activities": 11205,
+          "group_budget_ils": 17000,
+          "exceeds_budget_by": 0,
+          "budget_proven_infeasible": false,
+          "blockers": [
+            "passport"
+          ],
+          "passport_issues": [
+            "yael passport expires 2027-05-20, needs 2027-06-11"
+          ],
+          "complete": true
+        },
+        {
+          "destination": "LON",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "nights": 4,
+          "days": 5,
+          "components": {
+            "transport": 13500,
+            "lodging": 5680.0,
+            "local_transport": 1750.0,
+            "documents": 375.0,
+            "activities": 0.0
+          },
+          "lodging_hotel_id": "H-LON-3",
+          "lower_bound_before_activities": 21305,
+          "group_budget_ils": 17000,
+          "exceeds_budget_by": 4305,
+          "budget_proven_infeasible": true,
+          "blockers": [],
+          "passport_issues": [],
+          "complete": true
+        }
+      ],
+      "note": "A proven certificate uses catalog blockers and fixture-derived lower bounds. A bounded search that finds no plan is not itself a proof of infeasibility. A missing lower bound is also not proof."
+    },
+    "search_outcome": {
+      "classification": "proven_infeasible",
+      "proven_infeasible": true,
+      "unsuccessful_bounded_search": false
+    },
+    "accessibility_screen": {
+      "action": "veto",
+      "vetoes": [
+        {
+          "constraint": "abroad_only",
+          "evidence": "The plan includes destinations (ATH and LON) that are blocked by the 'abroad_only' rule.",
+          "travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "revision": "Remove destinations that are blocked by the 'abroad_only' rule."
+        },
+        {
+          "constraint": "passport",
+          "evidence": "Traveler Yael's passport expires on 2027-05-20, which is before the trip end date of 2027-03-11.",
+          "travelers": [
+            "yael"
+          ],
+          "revision": "Ensure that all travelers have valid passports for the duration of the trip."
+        },
+        {
+          "constraint": "LON lower bound 21305 exceeds budget 17000 by 4305",
+          "evidence": "The lower bound for the LON destination exceeds the group budget by 4305 ILS.",
+          "travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "revision": "Reduce the budget for the LON destination or find a more affordable hotel."
+        }
+      ],
+      "objections": [],
+      "reason": "The plan includes destinations that are blocked by the 'abroad_only' rule, a traveler's passport expires before the trip, and the budget for one destination exceeds the group budget. These issues need to be addressed before the plan can be approved."
+    },
+    "alternative_impacts": [
+      {
+        "destination": "ATH",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ],
+        "group_total": 14485,
+        "group_budget": 17000,
+        "extra_group_budget_needed": 0,
+        "personal_over_cap": {},
+        "extra_personal_budget_needed": 0,
+        "additional_budget_required": 0,
+        "travelers_left_behind": [],
+        "passport_condition": "renew_or_fulfill_document_requirement",
+        "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+      },
+      {
+        "destination": "ETH",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ],
+        "group_total": 9815,
+        "group_budget": 17000,
+        "extra_group_budget_needed": 0,
+        "personal_over_cap": {},
+        "extra_personal_budget_needed": 0,
+        "additional_budget_required": 0,
+        "travelers_left_behind": [],
+        "passport_condition": null,
+        "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+      },
+      {
+        "destination": "LON",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ],
+        "group_total": 22185,
+        "group_budget": 17000,
+        "extra_group_budget_needed": 5185,
+        "personal_over_cap": {},
+        "extra_personal_budget_needed": 0,
+        "additional_budget_required": 5185,
+        "travelers_left_behind": [],
+        "passport_condition": null,
+        "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+      },
+      {
+        "destination": "ATH",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran"
+        ],
+        "group_total": 11160,
+        "group_budget": 17000,
+        "extra_group_budget_needed": 0,
+        "personal_over_cap": {},
+        "extra_personal_budget_needed": 0,
+        "additional_budget_required": 0,
+        "travelers_left_behind": [
+          "yael"
+        ],
+        "passport_condition": null,
+        "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+      }
+    ]
+  },
+  "agent_error": null,
+  "search": {
+    "examined": 256,
+    "feasible_found": 0,
+    "best": [],
+    "search_complete_within_skeleton_space": true,
+    "note": "Search covers legal destinations, traveler subsets when allowed, operating transport pairs, bounded room packings, and preference/budget slates. Ranking uses preference coverage, variety, participation, usable days, and cost. It is not a claim of global optimality over every activity combination."
+  },
+  "brief": [
+    {
+      "destination": "ETH",
+      "name": "אילת",
+      "abroad": false,
+      "blockers": [
+        "abroad_only"
+      ],
+      "passport_issues": [],
+      "outbound_ids": [
+        "T-ETH-F1",
+        "T-ETH-F2",
+        "T-ETH-B1"
+      ],
+      "return_ids": [
+        "T-ETH-R1",
+        "T-ETH-R2",
+        "T-ETH-B2"
+      ],
+      "legal_hotels": [
+        "H-ETH-1",
+        "H-ETH-2"
+      ]
+    },
+    {
+      "destination": "ATH",
+      "name": "אתונה",
+      "abroad": true,
+      "blockers": [
+        "passport"
+      ],
+      "passport_issues": [
+        "yael passport expires 2027-05-20, needs 2027-06-11"
+      ],
+      "outbound_ids": [
+        "T-ATH-F1",
+        "T-ATH-F2"
+      ],
+      "return_ids": [
+        "T-ATH-R1",
+        "T-ATH-R2"
+      ],
+      "legal_hotels": [
+        "H-ATH-2"
+      ]
+    },
+    {
+      "destination": "LON",
+      "name": "לונדון",
+      "abroad": true,
+      "blockers": [],
+      "passport_issues": [],
+      "outbound_ids": [
+        "T-LON-F1",
+        "T-LON-F2"
+      ],
+      "return_ids": [
+        "T-LON-R1",
+        "T-LON-R2"
+      ],
+      "legal_hotels": [
+        "H-LON-1",
+        "H-LON-3"
+      ]
+    }
+  ]
+}

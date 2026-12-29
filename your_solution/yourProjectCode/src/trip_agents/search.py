@@ -405,6 +405,7 @@ def search_plans(
     *,
     relax: list[str] | None = None,
     limit: int = 12,
+    rank: str = "score",
 ) -> dict[str, Any]:
     """Enumerate checked candidate plans. Does not branch on scenario_id."""
     relax = list(relax or [])
@@ -466,7 +467,7 @@ def search_plans(
                                         "score": itinerary_score(world, scenario, public, result["costs"]),
                                     }
                                 )
-    return _rank(found, examined, limit)
+    return _rank(found, examined, limit, rank=rank)
 
 
 def _dest_open(row: dict[str, Any], relax: list[str]) -> bool:
@@ -529,14 +530,23 @@ def _default_tradeoffs(
     return tradeoffs
 
 
-def _rank(found: list[dict[str, Any]], examined: int, limit: int) -> dict[str, Any]:
-    found.sort(
-        key=lambda row: (
-            -float(row.get("score") or 0),
-            row["costs"]["total"],
-            row["plan"]["destination"],
+def _rank(found: list[dict[str, Any]], examined: int, limit: int, rank: str = "score") -> dict[str, Any]:
+    if rank == "cost":
+        found.sort(
+            key=lambda row: (
+                row["costs"]["total"],
+                -float(row.get("score") or 0),
+                row["plan"]["destination"],
+            )
         )
-    )
+    else:
+        found.sort(
+            key=lambda row: (
+                -float(row.get("score") or 0),
+                row["costs"]["total"],
+                row["plan"]["destination"],
+            )
+        )
     # unique by destination+transport+hotel+slate so a richer legal slate is not
     # discarded merely because a cheaper slate used the same hotels.
     unique = []

@@ -40,7 +40,8 @@ def build_infeasible_output(
 def find_alternatives(world: World, scenario: dict[str, Any], limit: int = 4) -> list[dict[str, Any]]:
     ranked: list[dict[str, Any]] = []
     for relax in RELAX_SETS:
-        result = search_plans(world, scenario, relax=relax, limit=6)
+        rank = "cost" if "budget" in relax else "score"
+        result = search_plans(world, scenario, relax=relax, limit=24, rank=rank)
         for row in result["best"]:
             plan = dict(row["plan"])
             without = check_plan(world, scenario, plan, relax=[])
@@ -165,6 +166,7 @@ def describe_impact(
         if cap is not None and cost > cap:
             personal_over[tid] = {"cost": cost, "cap": cap, "over": cost - cap}
     missing = [tid for tid in tmap if tid not in plan["traveler_ids"]]
+    extra_personal = sum(row["over"] for row in personal_over.values())
     return {
         "destination": plan["destination"],
         "traveler_ids": plan["traveler_ids"],
@@ -172,6 +174,8 @@ def describe_impact(
         "group_budget": scenario["group_budget_ils"],
         "extra_group_budget_needed": extra_group,
         "personal_over_cap": personal_over,
+        "extra_personal_budget_needed": extra_personal,
+        "additional_budget_required": extra_group + extra_personal,
         "travelers_left_behind": missing,
         "passport_condition": "renew_or_fulfill_document_requirement" if "passport" in relax else None,
         "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed.",
@@ -179,11 +183,15 @@ def describe_impact(
 
 
 def burden_score(relax: list[str], impact: dict[str, Any]) -> tuple:
-    # Lower is better: fewer relaxed constraints, fewer people left behind, smaller budget gap.
+    # Lower is better: fewer concessions, then the actual extra group and personal budget required.
+    extra_group = impact.get("extra_group_budget_needed") or 0
+    extra_personal = impact.get("extra_personal_budget_needed") or 0
     return (
         len(relax),
         len(impact.get("travelers_left_behind") or []),
-        impact.get("extra_group_budget_needed") or 0,
+        extra_group + extra_personal,
+        extra_group,
+        extra_personal,
         0 if "abroad_only" not in relax else 1,
     )
 

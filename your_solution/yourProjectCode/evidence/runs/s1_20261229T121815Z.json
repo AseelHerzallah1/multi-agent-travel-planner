@@ -1,0 +1,787 @@
+{
+  "status": "feasible",
+  "plan": {
+    "scenario_id": "s1",
+    "status": "feasible",
+    "destination": "ETH",
+    "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+    ],
+    "transport": [
+      {
+        "transport_id": "T-ETH-F1",
+        "date": "2027-03-07",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "transport_id": "T-ETH-R1",
+        "date": "2027-03-11",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "lodging": [
+      {
+        "hotel_id": "H-ETH-1",
+        "check_in": "2027-03-07",
+        "check_out": "2027-03-11",
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "itai"
+            ]
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-03-07",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "08:55",
+            "end": "11:55",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-08",
+        "items": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:00",
+            "end": "13:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-09",
+        "items": [
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-10",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "08:30",
+            "end": "11:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-11",
+        "items": []
+      }
+    ],
+    "documents": [],
+    "tradeoffs": [],
+    "budget": {
+      "total": 13910,
+      "by_category": {
+        "transport": 2800,
+        "lodging": 9600,
+        "activities": 1510,
+        "documents": 0,
+        "local_transport": 0
+      }
+    }
+  },
+  "trace": [
+    {
+      "step": 1,
+      "agent": "travel_agent",
+      "action": "propose",
+      "summary": "Loaded scenario and fixture world; requesting specialist proposals.",
+      "round": 1
+    },
+    {
+      "step": 2,
+      "agent": "travel_agent",
+      "action": "propose",
+      "summary": "Selected destination ETH from hard-feasible destinations ETH, LON.",
+      "round": 1
+    },
+    {
+      "step": 3,
+      "agent": "transport",
+      "action": "propose",
+      "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (T-ETH-F1) and the afternoon (T-ETH-R1) are suitable for all travelers, including those with dietary restrictions and physical limitations. The prices are reasonable, and the flights are on a daily basis, ensuring flexibility.",
+      "round": 1
+    },
+    {
+      "step": 4,
+      "agent": "budget",
+      "action": "propose",
+      "summary": "Proposed L2 lodging H-ETH-1. Option L2 provides a quiet hotel with a preview per traveler cost of 2545 ILS, which fits Dana's step limit of <= 10 steps. No other option fits both the group budget and personal caps while also providing a quiet hotel.",
+      "round": 1
+    },
+    {
+      "step": 5,
+      "agent": "itinerary",
+      "action": "propose",
+      "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the soft wishes of Noa and Itai, and to ensure that Ran's step limit is not exceeded. The selected activities are within the budget and do not exceed the step limits for the other travelers.",
+      "round": 1
+    },
+    {
+      "step": 6,
+      "agent": "accessibility",
+      "action": "approve",
+      "summary": "LLM accessibility decision: The plan is feasible and meets all the constraints. There are no hard vetoes or objections based on the given scenario and plan.",
+      "round": 1
+    },
+    {
+      "step": 7,
+      "agent": "travel_agent",
+      "action": "approve",
+      "summary": "LLM Travel Agent accepted the candidate. Independent checker passed. The candidate plan meets the budget and there are no independent check fails. The destination ETH is feasible for Yael as there is no passport rule.",
+      "round": 1
+    }
+  ],
+  "check": {
+    "ok": true,
+    "fails": [],
+    "warns": [],
+    "details": {
+      "feasible": {
+        "ok": true,
+        "fails": [],
+        "warns": [],
+        "costs": {
+          "total": 13910,
+          "by_category": {
+            "transport": 2800,
+            "lodging": 9600,
+            "activities": 1510,
+            "documents": 0,
+            "local_transport": 0
+          },
+          "per_traveler": {
+            "noa": 2590,
+            "dana": 2680,
+            "itai": 3280,
+            "ran": 2680,
+            "yael": 2680
+          },
+          "lodging_shares": [
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
+                "yael"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "single",
+              "traveler_ids": [
+                "itai"
+              ],
+              "room_total": 2400,
+              "share_each": 2400.0
+            }
+          ]
+        },
+        "costs_raw": {
+          "total": 13910.0,
+          "by_category": {
+            "transport": 2800.0,
+            "lodging": 9600.0,
+            "activities": 1510.0,
+            "documents": 0.0,
+            "local_transport": 0.0
+          },
+          "per_traveler": {
+            "noa": 2590.0,
+            "dana": 2680.0,
+            "itai": 3280.0,
+            "ran": 2680.0,
+            "yael": 2680.0
+          },
+          "lodging_shares": [
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
+                "yael"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "single",
+              "traveler_ids": [
+                "itai"
+              ],
+              "room_total": 2400,
+              "share_each": 2400.0
+            }
+          ],
+          "nights": 4,
+          "required_documents": []
+        }
+      }
+    }
+  },
+  "trace_check": {
+    "ok": true,
+    "fails": [],
+    "warns": []
+  },
+  "evidence": {
+    "llm_calls": [
+      {
+        "agent": "travel_agent",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 80.008,
+        "usage": {
+          "prompt_tokens": 1005,
+          "completion_tokens": 171,
+          "total_tokens": 1176,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "destination": "ETH",
+          "reason": "Aqaba is the only destination that does not have any passport issues and is within the budget constraints. The other destinations, Athens and London, have passport issues that would prevent Yael from traveling, and London is more expensive.",
+          "rejected": [
+            {
+              "destination": "ATH",
+              "reason": "Yael's passport expires on 2027-05-20, which is before the outbound flight on 2027-03-07, making this destination infeasible."
+            },
+            {
+              "destination": "LON",
+              "reason": "The budget for the group is 38,000 ILS, and London is more expensive than the other options."
+            }
+          ]
+        },
+        "raw": "{\n  \"destination\": \"ETH\",\n  \"reason\": \"Aqaba is the only destination that does not have any passport issues and is within the budget constraints. The other destinations, Athens and London, have passport issues that would prevent Yael from traveling, and London is more expensive.\",\n  \"rejected\": [\n    {\n      \"destination\": \"ATH\",\n      \"reason\": \"Yael's passport expires on 2027-05-20, which is before the outbound flight on 2027-03-07, making this destination infeasible.\"\n    },\n    {\n      \"destination\": \"LON\",\n      \"reason\": \"The budget for the group is 38,000 ILS, and London is more expensive than the other options.\"\n    }\n  ]\n}"
+      },
+      {
+        "agent": "transport",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 50.807,
+        "usage": {
+          "prompt_tokens": 1131,
+          "completion_tokens": 105,
+          "total_tokens": 1236,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "outbound_id": "T-ETH-F1",
+          "return_id": "T-ETH-R1",
+          "reason": "The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (T-ETH-F1) and the afternoon (T-ETH-R1) are suitable for all travelers, including those with dietary restrictions and physical limitations. The prices are reasonable, and the flights are on a daily basis, ensuring flexibility.",
+          "objections": []
+        },
+        "raw": "{\"outbound_id\": \"T-ETH-F1\", \"return_id\": \"T-ETH-R1\", \"reason\": \"The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (T-ETH-F1) and the afternoon (T-ETH-R1) are suitable for all travelers, including those with dietary restrictions and physical limitations. The prices are reasonable, and the flights are on a daily basis, ensuring flexibility.\", \"objections\": []}"
+      },
+      {
+        "agent": "budget",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 274.597,
+        "usage": {
+          "prompt_tokens": 8336,
+          "completion_tokens": 78,
+          "total_tokens": 8414,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "lodging_option_id": "L2",
+          "reason": "Option L2 provides a quiet hotel with a preview per traveler cost of 2545 ILS, which fits Dana's step limit of <= 10 steps. No other option fits both the group budget and personal caps while also providing a quiet hotel.",
+          "objections": []
+        },
+        "raw": "{\n  \"lodging_option_id\": \"L2\",\n  \"reason\": \"Option L2 provides a quiet hotel with a preview per traveler cost of 2545 ILS, which fits Dana's step limit of <= 10 steps. No other option fits both the group budget and personal caps while also providing a quiet hotel.\",\n  \"objections\": []\n}"
+      },
+      {
+        "agent": "itinerary",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 226.746,
+        "usage": {
+          "prompt_tokens": 5370,
+          "completion_tokens": 603,
+          "total_tokens": 5973,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "slate_id": "preference",
+          "selections": [
+            {
+              "date": "2027-03-07",
+              "activity_id": "A-ETH-01",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-08",
+              "activity_id": "A-ETH-06",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-09",
+              "activity_id": "A-ETH-07",
+              "traveler_ids": [
+                "itai",
+                "dana",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-10",
+              "activity_id": "A-ETH-01",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-11",
+              "activity_id": "A-ETH-07",
+              "traveler_ids": [
+                "itai",
+                "dana",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "tradeoffs": [
+            {
+              "traveler_id": "noa",
+              "issue": "nature/quiet",
+              "decision": "A-ETH-01 on 2027-03-07",
+              "reason": "Selected the nature activity as per soft wish for nature/quiet."
+            },
+            {
+              "traveler_id": "itai",
+              "issue": "nightlife",
+              "decision": "A-ETH-07 on 2027-03-09 and 2027-03-11",
+              "reason": "Selected the nightlife activity as per soft wish for nightlife."
+            },
+            {
+              "traveler_id": "ran",
+              "issue": "step limit",
+              "decision": "A-ETH-01 on 2027-03-07, 2027-03-08, 2027-03-10, and 2027-03-11",
+              "reason": "Selected activities with 8 steps or less to ensure Ran's step limit is not exceeded."
+            }
+          ],
+          "reason": "The preference slate was chosen to accommodate the soft wishes of Noa and Itai, and to ensure that Ran's step limit is not exceeded. The selected activities are within the budget and do not exceed the step limits for the other travelers."
+        },
+        "raw": "{\n  \"slate_id\": \"preference\",\n  \"selections\": [\n    {\n      \"date\": \"2027-03-07\",\n      \"activity_id\": \"A-ETH-01\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-08\",\n      \"activity_id\": \"A-ETH-06\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-09\",\n      \"activity_id\": \"A-ETH-07\",\n      \"traveler_ids\": [\"itai\", \"dana\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-10\",\n      \"activity_id\": \"A-ETH-01\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-11\",\n      \"activity_id\": \"A-ETH-07\",\n      \"traveler_ids\": [\"itai\", \"dana\", \"ran\", \"yael\"]\n    }\n  ],\n  \"tradeoffs\": [\n    {\n      \"traveler_id\": \"noa\",\n      \"issue\": \"nature/quiet\",\n      \"decision\": \"A-ETH-01 on 2027-03-07\",\n      \"reason\": \"Selected the nature activity as per soft wish for nature/quiet.\"\n    },\n    {\n      \"traveler_id\": \"itai\",\n      \"issue\": \"nightlife\",\n      \"decision\": \"A-ETH-07 on 2027-03-09 and 2027-03-11\",\n      \"reason\": \"Selected the nightlife activity as per soft wish for nightlife.\"\n    },\n    {\n      \"traveler_id\": \"ran\",\n      \"issue\": \"step limit\",\n      \"decision\": \"A-ETH-01 on 2027-03-07, 2027-03-08, 2027-03-10, and 2027-03-11\",\n      \"reason\": \"Selected activities with 8 steps or less to ensure Ran's step limit is not exceeded.\"\n    }\n  ],\n  \"reason\": \"The preference slate was chosen to accommodate the soft wishes of Noa and Itai, and to ensure that Ran's step limit is not exceeded. The selected activities are within the budget and do not exceed the step limits for the other travelers.\"\n}"
+      },
+      {
+        "agent": "accessibility",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 33.511,
+        "usage": {
+          "prompt_tokens": 1340,
+          "completion_tokens": 53,
+          "total_tokens": 1393,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "action": "approve",
+          "vetoes": [],
+          "objections": [],
+          "reason": "The plan is feasible and meets all the constraints. There are no hard vetoes or objections based on the given scenario and plan."
+        },
+        "raw": "{\n  \"action\": \"approve\",\n  \"vetoes\": [],\n  \"objections\": [],\n  \"reason\": \"The plan is feasible and meets all the constraints. There are no hard vetoes or objections based on the given scenario and plan.\"\n}"
+      },
+      {
+        "agent": "travel_agent",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 11.868,
+        "usage": {
+          "prompt_tokens": 341,
+          "completion_tokens": 51,
+          "total_tokens": 392,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "decision": "accept",
+          "reason": "The candidate plan meets the budget and there are no independent check fails. The destination ETH is feasible for Yael as there is no passport rule.",
+          "revise_targets": []
+        },
+        "raw": "{\n    \"decision\": \"accept\",\n    \"reason\": \"The candidate plan meets the budget and there are no independent check fails. The destination ETH is feasible for Yael as there is no passport rule.\",\n    \"revise_targets\": []\n}"
+      }
+    ],
+    "rounds": [],
+    "destination_brief": [
+      {
+        "destination": "ETH",
+        "name": "אילת",
+        "abroad": false,
+        "blockers": [],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-ETH-F1",
+          "T-ETH-F2",
+          "T-ETH-B1"
+        ],
+        "return_ids": [
+          "T-ETH-R1",
+          "T-ETH-R2",
+          "T-ETH-B2"
+        ],
+        "legal_hotels": [
+          "H-ETH-1",
+          "H-ETH-2"
+        ]
+      },
+      {
+        "destination": "ATH",
+        "name": "אתונה",
+        "abroad": true,
+        "blockers": [
+          "passport"
+        ],
+        "passport_issues": [
+          "yael passport expires 2027-05-20, needs 2027-06-11"
+        ],
+        "outbound_ids": [
+          "T-ATH-F1",
+          "T-ATH-F2"
+        ],
+        "return_ids": [
+          "T-ATH-R1",
+          "T-ATH-R2"
+        ],
+        "legal_hotels": [
+          "H-ATH-2"
+        ]
+      },
+      {
+        "destination": "LON",
+        "name": "לונדון",
+        "abroad": true,
+        "blockers": [],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-LON-F1",
+          "T-LON-F2"
+        ],
+        "return_ids": [
+          "T-LON-R1",
+          "T-LON-R2"
+        ],
+        "legal_hotels": [
+          "H-LON-1",
+          "H-LON-3"
+        ]
+      }
+    ],
+    "certificate_excluded_destinations": [
+      "ATH"
+    ],
+    "feasibility_search": {
+      "examined": 850,
+      "feasible_found": 70,
+      "note": "Search covers legal destinations, traveler subsets when allowed, operating transport pairs, bounded room packings, and preference/budget slates. Ranking uses preference coverage, variety, participation, usable days, and cost. It is not a claim of global optimality over every activity combination."
+    },
+    "infeasibility_certificate": {
+      "proven_infeasible": false,
+      "status": "not_proven",
+      "open_destinations_within_lower_bound": [
+        "ETH",
+        "LON"
+      ],
+      "unproven_destinations": [],
+      "reasons": [
+        "ATH blocked by passport"
+      ],
+      "destinations": [
+        {
+          "destination": "ETH",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "nights": 4,
+          "days": 5,
+          "components": {
+            "transport": 1200,
+            "lodging": 5040.0,
+            "local_transport": 0.0,
+            "documents": 0.0,
+            "activities": 0.0
+          },
+          "lodging_hotel_id": "H-ETH-2+H-ETH-3",
+          "lower_bound_before_activities": 6240,
+          "group_budget_ils": 38000,
+          "exceeds_budget_by": 0,
+          "budget_proven_infeasible": false,
+          "blockers": [],
+          "passport_issues": [],
+          "complete": true
+        },
+        {
+          "destination": "ATH",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "nights": 4,
+          "days": 5,
+          "components": {
+            "transport": 6500,
+            "lodging": 4080.0,
+            "local_transport": 625.0,
+            "documents": 0.0,
+            "activities": 0.0
+          },
+          "lodging_hotel_id": "H-ATH-2+H-ATH-3",
+          "lower_bound_before_activities": 11205,
+          "group_budget_ils": 38000,
+          "exceeds_budget_by": 0,
+          "budget_proven_infeasible": false,
+          "blockers": [
+            "passport"
+          ],
+          "passport_issues": [
+            "yael passport expires 2027-05-20, needs 2027-06-11"
+          ],
+          "complete": true
+        },
+        {
+          "destination": "LON",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "nights": 4,
+          "days": 5,
+          "components": {
+            "transport": 13500,
+            "lodging": 5680.0,
+            "local_transport": 1750.0,
+            "documents": 375.0,
+            "activities": 0.0
+          },
+          "lodging_hotel_id": "H-LON-3",
+          "lower_bound_before_activities": 21305,
+          "group_budget_ils": 38000,
+          "exceeds_budget_by": 0,
+          "budget_proven_infeasible": false,
+          "blockers": [],
+          "passport_issues": [],
+          "complete": true
+        }
+      ],
+      "note": "A proven certificate uses catalog blockers and fixture-derived lower bounds. A bounded search that finds no plan is not itself a proof of infeasibility. A missing lower bound is also not proof."
+    },
+    "search_outcome": {
+      "classification": "feasible_plan_found",
+      "proven_infeasible": false,
+      "unsuccessful_bounded_search": false
+    },
+    "destination_choice": {
+      "destination": "ETH",
+      "llm_reason": "Aqaba is the only destination that does not have any passport issues and is within the budget constraints. The other destinations, Athens and London, have passport issues that would prevent Yael from traveling, and London is more expensive.",
+      "open_destinations": [
+        "ETH",
+        "LON"
+      ]
+    },
+    "itinerary_ranking": [
+      {
+        "round": 1,
+        "specialist_slate": "preference",
+        "selected": "specialist",
+        "kept_specialist": true,
+        "ranked": [
+          {
+            "name": "adaptive",
+            "score": 10.427771929824562,
+            "total": 17540,
+            "metrics": {
+              "preference_coverage": 1.0,
+              "activity_variety": 0.9375,
+              "traveler_participation": 0.9333333333333335,
+              "usable_days": 0.8,
+              "activity_count": 12,
+              "unique_activities": 3,
+              "unique_categories": 3
+            }
+          },
+          {
+            "name": "preference",
+            "score": 10.427771929824562,
+            "total": 17540,
+            "metrics": {
+              "preference_coverage": 1.0,
+              "activity_variety": 0.9375,
+              "traveler_participation": 0.9333333333333335,
+              "usable_days": 0.8,
+              "activity_count": 12,
+              "unique_activities": 3,
+              "unique_categories": 3
+            }
+          },
+          {
+            "name": "specialist",
+            "score": 10.255736842105264,
+            "total": 13910,
+            "metrics": {
+              "preference_coverage": 1.0,
+              "activity_variety": 0.9375,
+              "traveler_participation": 0.95,
+              "usable_days": 0.8,
+              "activity_count": 4,
+              "unique_activities": 3,
+              "unique_categories": 3
+            }
+          },
+          {
+            "name": "budget",
+            "score": 8.9580350877193,
+            "total": 13415,
+            "metrics": {
+              "preference_coverage": 1.0,
+              "activity_variety": 0.9375,
+              "traveler_participation": 0.7333333333333334,
+              "usable_days": 0.4,
+              "activity_count": 3,
+              "unique_activities": 3,
+              "unique_categories": 3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "agent_error": null
+}

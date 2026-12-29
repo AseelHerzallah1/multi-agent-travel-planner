@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import copy
 
-from trip_agents.certificate import destination_lower_bound, infeasibility_certificate, search_outcome
+from trip_agents.certificate import (
+    destination_lower_bound,
+    infeasibility_certificate,
+    min_room_packing_cost,
+    proven_impossible_destinations,
+    search_outcome,
+)
 from trip_agents.fixtures import World, load_scenario
 from trip_agents.options import lodging_options, transport_options
 from trip_agents.search import (
@@ -54,6 +60,43 @@ def test_unsuccessful_search_is_not_labelled_proven():
     outcome = search_outcome(cert, feasible_found=0)
     assert outcome["classification"] == "unsuccessful_bounded_search"
     assert outcome["unsuccessful_bounded_search"]
+
+
+def test_partial_occupancy_and_split_lodging_keep_s4_bound():
+    hotel = {"room_price_per_night": {"double": 100}}
+    assert min_room_packing_cost(hotel, 1, WORLD.rules["room_types"]) == 100
+    scenario = load_scenario("s4")
+    bound = destination_lower_bound(WORLD, scenario, "LON")
+    assert bound["lower_bound_before_activities"] == 21305
+    assert bound["components"]["lodging"] == 5680
+
+
+def test_incomplete_bound_is_not_proof_of_infeasibility(monkeypatch):
+    scenario = load_scenario("s1")
+    real = destination_lower_bound
+
+    def fake(world, scenario, dest, traveler_ids=None):
+        bound = dict(real(world, scenario, dest, traveler_ids))
+        if dest == "ETH":
+            bound["complete"] = False
+            bound["lower_bound_before_activities"] = None
+            bound["budget_proven_infeasible"] = False
+            bound["blockers"] = []
+        return bound
+
+    monkeypatch.setattr("trip_agents.certificate.destination_lower_bound", fake)
+    cert = infeasibility_certificate(WORLD, scenario)
+    assert not cert["proven_infeasible"]
+    assert "ETH" in cert["unproven_destinations"]
+    outcome = search_outcome(cert, feasible_found=0)
+    assert outcome["classification"] == "unsuccessful_bounded_search"
+
+
+def test_certificate_excludes_budget_impossible_london_on_s2():
+    scenario = load_scenario("s2")
+    cert = infeasibility_certificate(WORLD, scenario)
+    assert "LON" in proven_impossible_destinations(cert)
+    assert "ETH" not in proven_impossible_destinations(cert)
 
 
 def _lodging_for(scenario, dest="ETH"):

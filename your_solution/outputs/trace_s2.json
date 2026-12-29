@@ -10,42 +10,42 @@
     "step": 2,
     "agent": "travel_agent",
     "action": "propose",
-    "summary": "Selected destination ETH. ETH is a feasible option for the group, as it does not have any passport issues and all travelers can access it. The destination meets the soft wishes of the group, including tranquility and nature.",
+    "summary": "Selected destination ETH from hard-feasible destinations ETH.",
     "round": 1
   },
   {
     "step": 3,
     "agent": "transport",
     "action": "propose",
-    "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights both depart in the morning, which is suitable for all travelers. The price is within the budget and the flights operate on the trip dates. The flight times are early enough to avoid any timing objections.",
+    "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (07:30) allows for a quiet start to the day, which aligns with Noa's wishes. The return flight in the afternoon (12:30) is also within the legal operating days and fits the group's budget.",
     "round": 1
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "propose",
-    "summary": "Proposed L2 lodging H-ETH-1. This option provides a quiet hotel within Dana's step limit and fits both the group budget and personal caps. Noa's quiet wish is also respected.",
+    "summary": "Proposed L2 lodging H-ETH-1. This option places Dana and Noa in the same hotel with steps <= 10, and fits within the group budget and personal caps. It also provides a quiet environment as per Noa's wish.",
     "round": 1
   },
   {
     "step": 5,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the specific preferences and constraints of each traveler, ensuring a balanced and enjoyable experience for the group.",
+    "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the specific wishes and constraints of the travelers, ensuring that Noa gets nature and quiet, Itai gets nightlife, and Ran stays within his personal budget.",
     "round": 1
   },
   {
     "step": 6,
     "agent": "accessibility",
     "action": "approve",
-    "summary": "Independent checker found no hard accessibility, diet, document, or budget violation.",
+    "summary": "LLM accessibility decision: The plan is feasible and meets all constraints. The independent check is ok, and there are no issues with the traveler's passports as they all expire after the trip's end date. The plan does not require any illegal IDs, and the group budget and personal budget caps are within the limits.",
     "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "Independent checker passed. The candidate plan meets the budget and there are no independent check failures.",
+    "summary": "LLM Travel Agent accepted the candidate. Independent checker passed. The candidate plan meets the budget and there are no independent check fails. The destination ETH is feasible for Yael as there is no passport rule.",
     "round": 1
   }
 ]

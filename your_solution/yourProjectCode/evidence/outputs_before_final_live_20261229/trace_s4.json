@@ -1,0 +1,30 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Loaded scenario and fixture world; requesting specialist proposals.",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "accessibility",
+    "action": "veto",
+    "summary": "No destination satisfies every hard constraint. ETH: abroad_only; ATH: passport; checked skeleton search found 0 feasible plans under the original constraints",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "accessibility",
+    "action": "veto",
+    "summary": "Checked search found no plan that satisfies every original hard constraint together.",
+    "round": 3
+  },
+  {
+    "step": 4,
+    "agent": "travel_agent",
+    "action": "escalate",
+    "summary": "Escalating to Noa with checked counterfactual alternatives.",
+    "round": 3
+  }
+]

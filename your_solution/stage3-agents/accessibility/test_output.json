@@ -5,9 +5,9 @@
   "model": "qwen2.5:7b",
   "provider": "ollama",
   "usage": {
-    "prompt_tokens": 715,
-    "completion_tokens": 78,
-    "total_tokens": 793,
+    "prompt_tokens": 1303,
+    "completion_tokens": 51,
+    "total_tokens": 1354,
     "measured": true,
     "cost_usd": null,
     "cost_note": "Local Ollama run; cloud cost not applicable."
@@ -16,7 +16,7 @@
     "action": "approve",
     "vetoes": [],
     "objections": [],
-    "reason": "The independent check passed without any issues, and the plan for ETH does not require a passport, which is compliant with the given rules. The other destinations (ATH and LON) are not selected for this trip, so their passport rules do not apply."
+    "reason": "The independent check passed without any issues, and the plan meets all the constraints and requirements without any vetoes or objections."
   },
-  "raw": "{\n  \"action\": \"approve\",\n  \"vetoes\": [],\n  \"objections\": [],\n  \"reason\": \"The independent check passed without any issues, and the plan for ETH does not require a passport, which is compliant with the given rules. The other destinations (ATH and LON) are not selected for this trip, so their passport rules do not apply.\"\n}"
+  "raw": "{\n  \"action\": \"approve\",\n  \"vetoes\": [],\n  \"objections\": [],\n  \"reason\": \"The independent check passed without any issues, and the plan meets all the constraints and requirements without any vetoes or objections.\"\n}"
 }

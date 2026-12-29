@@ -17,35 +17,35 @@
     "step": 3,
     "agent": "transport",
     "action": "propose",
-    "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (07:30) on the first day of the trip allows for a quiet start, and the return flight in the afternoon (12:30) on the last day of the trip provides a convenient arrival time. Both options are within the group's budget and are the most cost-effective choices.",
+    "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (07:30) on the first day of the trip allows for a quiet start, and the return flight in the afternoon (12:30) on the last day of the trip provides a convenient arrival time. Both options are within the budget and do not exceed the personal budget of any traveler.",
     "round": 1
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "propose",
-    "summary": "Proposed L2 lodging H-ETH-1. This option places Dana and Noa in the same hotel with steps <= 10, and it fits both the group budget and personal caps. It also provides a quiet environment which is preferred for Noa's quiet wish.",
+    "summary": "Proposed L2 lodging H-ETH-1. Option L2 provides a quiet hotel with a total cost that fits the group budget and personal caps, and it is the only option that fits all criteria.",
     "round": 1
   },
   {
     "step": 5,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the specific wishes and constraints of the travelers, ensuring that Noa gets a nature/quiet experience, Itai gets a nightlife experience, and Dana gets a vegetarian-friendly food activity.",
+    "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the specific preferences and constraints of each traveler, ensuring a balanced and enjoyable experience for the group.",
     "round": 1
   },
   {
     "step": 6,
     "agent": "accessibility",
     "action": "approve",
-    "summary": "Independent checker found no hard accessibility, diet, document, or budget violation.",
+    "summary": "LLM accessibility decision: The plan is feasible and meets all constraints. The traveler 'יעל' (Yael) has a passport that expires after the trip, which is acceptable as ETH does not have a passport rule. The plan accommodates the needs of all travelers, including 'דנה' (Dana) who cannot climb more than 10 steps, and ' Ran' who has a personal budget cap. The independent check is also passed.",
     "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "Independent checker passed. The candidate plan meets all requirements and the independent check is successful.",
+    "summary": "LLM Travel Agent accepted the candidate. Independent checker passed. The candidate plan meets the budget and there are no independent check fails. The destination ETH is feasible for Yael as there is no passport rule.",
     "round": 1
   }
 ]

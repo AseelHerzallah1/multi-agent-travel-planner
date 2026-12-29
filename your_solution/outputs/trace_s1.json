@@ -17,35 +17,35 @@
     "step": 3,
     "agent": "transport",
     "action": "propose",
-    "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights both depart in the morning, which is suitable for all travelers, including those who wish for tranquility and nature. The price is within the budget and both flights operate on the trip dates.",
+    "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (T-ETH-F1) and the afternoon (T-ETH-R1) are suitable for all travelers, including those with dietary restrictions and physical limitations. The prices are reasonable, and the flights are on a daily basis, ensuring flexibility.",
     "round": 1
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "propose",
-    "summary": "Proposed L2 lodging H-ETH-1. Option L2 provides a quiet hotel with a preview per traveler cost of 2545 ILS, which fits Dana's personal cap of not exceeding 10 steps. Noa's quiet wish is also respected, and the total cost fits within the group budget.",
+    "summary": "Proposed L2 lodging H-ETH-1. Option L2 provides a quiet hotel with a preview per traveler cost of 2545 ILS, which fits Dana's step limit of <= 10 steps. No other option fits both the group budget and personal caps while also providing a quiet hotel.",
     "round": 1
   },
   {
     "step": 5,
     "agent": "itinerary",
     "action": "propose",
-    "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the specific preferences of Noa and Itai, while ensuring that all travelers are included in the activities. Noa's preference for nature and quiet was addressed, and Itai's preference for nightlife was accommodated.",
+    "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the soft wishes of Noa and Itai, and to ensure that Ran's step limit is not exceeded. The selected activities are within the budget and do not exceed the step limits for the other travelers.",
     "round": 1
   },
   {
     "step": 6,
     "agent": "accessibility",
     "action": "approve",
-    "summary": "Independent checker found no hard accessibility, diet, document, or budget violation.",
+    "summary": "LLM accessibility decision: The plan is feasible and meets all the constraints. There are no hard vetoes or objections based on the given scenario and plan.",
     "round": 1
   },
   {
     "step": 7,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "Independent checker passed. The candidate plan meets the budget and there are no independent check fails.",
+    "summary": "LLM Travel Agent accepted the candidate. Independent checker passed. The candidate plan meets the budget and there are no independent check fails. The destination ETH is feasible for Yael as there is no passport rule.",
     "round": 1
   }
 ]

@@ -130,14 +130,23 @@ def cmd_run(scenario_ids: list[str]) -> int:
         result = run_scenario(sid, world)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         write_json(EVIDENCE_DIR / "runs" / f"{sid}_{stamp}.json", _serializable(result))
-        if result.get("plan") and result.get("status") in {"feasible", "infeasible"}:
+        if output_pair_ready(result):
             write_json(OUTPUTS_DIR / f"trip_plan_{sid}.json", result["plan"])
             write_json(OUTPUTS_DIR / f"trace_{sid}.json", result["trace"])
-            print(sid, result["status"], "check_ok", (result.get("check") or {}).get("ok"), "fails", (result.get("check") or {}).get("fails"))
-            if not (result.get("check") or {}).get("ok"):
-                rc = 1
+            print(sid, result["status"], "check_ok", True, "trace_ok", True)
         else:
-            print(sid, "NOT WRITTEN", result.get("status"), result.get("agent_error"))
+            print(
+                sid,
+                "NOT WRITTEN",
+                result.get("status"),
+                result.get("agent_error"),
+                "plan_ok",
+                (result.get("check") or {}).get("ok"),
+                "trace_ok",
+                (result.get("trace_check") or {}).get("ok"),
+                "fails",
+                (result.get("check") or {}).get("fails"),
+            )
             rc = 1
     return rc
 
@@ -174,6 +183,16 @@ def cmd_validate_official() -> int:
         check=False,
     )
     return proc.returncode
+
+
+def output_pair_ready(result: dict) -> bool:
+    """Write a plan/trace pair only when both independent checks pass."""
+    return bool(
+        result.get("plan")
+        and result.get("status") in {"feasible", "infeasible"}
+        and (result.get("check") or {}).get("ok")
+        and (result.get("trace_check") or {}).get("ok")
+    )
 
 
 def _serializable(result: dict) -> dict:
