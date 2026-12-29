@@ -1,0 +1,4 @@
+s1 plan True [] trace True []
+s2 plan True [] trace True []
+s3 plan True [] trace True []
+s4 plan True [] trace True []

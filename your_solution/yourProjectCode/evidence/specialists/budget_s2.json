@@ -1,0 +1,1641 @@
+{
+  "role": "budget",
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "input": {
+    "transport": {
+      "outbound_id": "T-ETH-F1",
+      "return_id": "T-ETH-R1"
+    },
+    "lodging_options": [
+      {
+        "lodging_option_id": "L1",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 15815,
+        "preview_per_traveler": {
+          "noa": 3145,
+          "dana": 3145,
+          "itai": 3235,
+          "ran": 3145,
+          "yael": 3145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L2",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 3235,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L3",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 3145,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L4",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 3145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L5",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 3145,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L6",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 3145,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L7",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 3145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L8",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 3235,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L9",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 3145,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L10",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 3145,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L11",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 3235,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L12",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 3145,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L13",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 3145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L14",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 3145,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L15",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 2545,
+          "itai": 2635,
+          "ran": 3145,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L16",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1"
+        ],
+        "quiet": true,
+        "preview_total_with_budget_slate": 13415,
+        "preview_per_traveler": {
+          "noa": 2545,
+          "dana": 3145,
+          "itai": 2635,
+          "ran": 2545,
+          "yael": 2545
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L17",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 13815,
+        "preview_per_traveler": {
+          "noa": 2745,
+          "dana": 2745,
+          "itai": 2835,
+          "ran": 2745,
+          "yael": 2745
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L18",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2835,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L19",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2745,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L20",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2745
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L21",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2745,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L22",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2745,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L23",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2745
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L24",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2835,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L25",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2745,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L26",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2745,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L27",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "itai"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2835,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L28",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2745,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L29",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2745
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L30",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2745,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L31",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "dana"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "ran"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2745,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L32",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "itai",
+                  "yael"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "noa",
+                  "ran"
+                ]
+              },
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "dana"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11415,
+        "preview_per_traveler": {
+          "noa": 2145,
+          "dana": 2745,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      },
+      {
+        "lodging_option_id": "L33",
+        "lodging": [
+          {
+            "hotel_id": "H-ETH-1",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "single",
+                "traveler_ids": [
+                  "noa"
+                ]
+              }
+            ]
+          },
+          {
+            "hotel_id": "H-ETH-2",
+            "check_in": "2027-03-11",
+            "check_out": "2027-03-15",
+            "rooms": [
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "dana",
+                  "itai"
+                ]
+              },
+              {
+                "room_type": "double",
+                "traveler_ids": [
+                  "ran",
+                  "yael"
+                ]
+              }
+            ]
+          }
+        ],
+        "hotel_ids": [
+          "H-ETH-1",
+          "H-ETH-2"
+        ],
+        "quiet": false,
+        "preview_total_with_budget_slate": 11815,
+        "preview_per_traveler": {
+          "noa": 3145,
+          "dana": 2145,
+          "itai": 2235,
+          "ran": 2145,
+          "yael": 2145
+        },
+        "hard_ok_ignoring_budget": true,
+        "fits_budget_and_caps": true,
+        "preview_fails": [],
+        "budget_fails": []
+      }
+    ]
+  },
+  "output": {
+    "lodging_option_id": "L2",
+    "reason": "Option L2 provides a quiet hotel with steps <= 10 for Dana, and fits within the group budget and personal caps for all travelers, including Ran who has a personal budget cap of 3200 ILS.",
+    "objections": []
+  },
+  "raw": "{\n  \"lodging_option_id\": \"L2\",\n  \"reason\": \"Option L2 provides a quiet hotel with steps <= 10 for Dana, and fits within the group budget and personal caps for all travelers, including Ran who has a personal budget cap of 3200 ILS.\",\n  \"objections\": []\n}",
+  "usage": {
+    "prompt_tokens": 8336,
+    "completion_tokens": 71,
+    "total_tokens": 8407,
+    "measured": true,
+    "cost_usd": null,
+    "cost_note": "Local Ollama run; cloud cost not applicable."
+  },
+  "model": "qwen2.5:7b",
+  "provider": "ollama"
+}

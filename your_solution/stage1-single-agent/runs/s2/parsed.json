@@ -1,0 +1,107 @@
+{
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ATH",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "id": "T-ATH-F1",
+      "direction": "outbound",
+      "mode": "flight",
+      "date": "2027-03-11",
+      "price_pp": 650
+    },
+    {
+      "id": "T-ATH-R1",
+      "direction": "return",
+      "mode": "flight",
+      "date": "2027-03-15",
+      "price_pp": 650
+    }
+  ],
+  "lodging": [
+    {
+      "id": "H-ATH-2",
+      "name": "מלון \"מטרופוליס\" עם מעלית",
+      "price_per_night": 560,
+      "total_price": 2800
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-11",
+      "activities": [
+        {
+          "id": "A-ATH-02",
+          "name": "מוזיאון האקרופוליס",
+          "price_pp": 85
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "activities": [
+        {
+          "id": "A-ATH-04",
+          "name": "הר ליקבטוס (רכבל)",
+          "price_pp": 60
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "activities": [
+        {
+          "id": "A-ATH-06",
+          "name": "טברנה \"פלאקה\"",
+          "price_pp": 160
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "activities": [
+        {
+          "id": "A-ATH-08",
+          "name": "irlines בגזי",
+          "price_pp": 100
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "activities": [
+        {
+          "id": "A-ATH-09",
+          "name": "חמאם היסטורי וספא",
+          "price_pp": 140
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-UK-ETA",
+      "name": "אישור כניסה אלקטרוני לבריטניה (ETA)",
+      "fee_pp_ils": 75,
+      "total_fee": 375
+    }
+  ],
+  "budget": 17500,
+  "tradeoffs": {
+    "itai": {
+      "wish": "חיי לילה",
+      "alternative": "בר ומועדון \"אלמוג\" - 90 ש"
+    },
+    "ran": {
+      "wish": "תקציב אישי מוגבל",
+      "alternative": "הוסטל מונסטיראקי - 300 ש"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "fails": [
+    "destination '['ETH', 'ATH', 'LON']' is not an allowed fixture destination",
+    "declared feasible but independent checker found hard violations"
+  ],
+  "warns": [],
+  "details": {
+    "feasible": {
+      "ok": false,
+      "fails": [
+        "destination '['ETH', 'ATH', 'LON']' is not an allowed fixture destination"
+      ],
+      "warns": []
+    }
+  }
+}

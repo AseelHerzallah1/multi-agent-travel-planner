@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "fails": [
+    "scenario_id mismatch",
+    "status must be feasible or infeasible"
+  ],
+  "warns": [],
+  "details": {},
+  "parseable": true,
+  "structured_plan": true
+}

@@ -1,0 +1,21 @@
+{
+  "role": "budget",
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "model": "qwen2.5:7b",
+  "provider": "ollama",
+  "usage": {
+    "prompt_tokens": 8336,
+    "completion_tokens": 71,
+    "total_tokens": 8407,
+    "measured": true,
+    "cost_usd": null,
+    "cost_note": "Local Ollama run; cloud cost not applicable."
+  },
+  "output": {
+    "lodging_option_id": "L2",
+    "reason": "Option L2 provides a quiet hotel with steps <= 10 for Dana, and fits within the group budget and personal caps for all travelers, including Ran who has a personal budget cap of 3200 ILS.",
+    "objections": []
+  },
+  "raw": "{\n  \"lodging_option_id\": \"L2\",\n  \"reason\": \"Option L2 provides a quiet hotel with steps <= 10 for Dana, and fits within the group budget and personal caps for all travelers, including Ran who has a personal budget cap of 3200 ILS.\",\n  \"objections\": []\n}"
+}

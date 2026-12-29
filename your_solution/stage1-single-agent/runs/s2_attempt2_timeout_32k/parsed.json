@@ -1,0 +1,9 @@
+{
+  "output_example_note": "Use fixture IDs only. Dates and budgets come from the scenario, not the example.",
+  "selected_activities": [
+    "A-ATH-06",
+    "A-ATH-09",
+    "A-LON-03",
+    "A-LON-08"
+  ]
+}

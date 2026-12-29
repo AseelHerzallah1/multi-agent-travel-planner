@@ -1,0 +1,30 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Loaded scenario and fixture world; requesting specialist proposals.",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "accessibility",
+    "action": "veto",
+    "summary": "The plan includes destinations abroad and a traveler's passport is not valid for the entire trip duration.",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "accessibility",
+    "action": "veto",
+    "summary": "No destination/plan satisfies every hard constraint together.",
+    "round": 3
+  },
+  {
+    "step": 4,
+    "agent": "travel_agent",
+    "action": "escalate",
+    "summary": "Escalating to Noa with checked counterfactual alternatives.",
+    "round": 3
+  }
+]

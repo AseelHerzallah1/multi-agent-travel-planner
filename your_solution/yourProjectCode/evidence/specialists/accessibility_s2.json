@@ -1,0 +1,88 @@
+{
+  "role": "accessibility",
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "input": {
+    "destination_brief": [
+      {
+        "destination": "ETH",
+        "name": "אילת",
+        "abroad": false,
+        "blockers": [],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-ETH-F1",
+          "T-ETH-F2",
+          "T-ETH-B1"
+        ],
+        "return_ids": [
+          "T-ETH-R1",
+          "T-ETH-R2",
+          "T-ETH-B2"
+        ],
+        "legal_hotels": [
+          "H-ETH-1",
+          "H-ETH-2"
+        ]
+      },
+      {
+        "destination": "ATH",
+        "name": "אתונה",
+        "abroad": true,
+        "blockers": [
+          "passport"
+        ],
+        "passport_issues": [
+          "yael passport expires 2027-05-20, needs 2027-06-15"
+        ],
+        "outbound_ids": [
+          "T-ATH-F1",
+          "T-ATH-F2"
+        ],
+        "return_ids": [
+          "T-ATH-R1",
+          "T-ATH-R2"
+        ],
+        "legal_hotels": [
+          "H-ATH-2"
+        ]
+      },
+      {
+        "destination": "LON",
+        "name": "לונדון",
+        "abroad": true,
+        "blockers": [],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-LON-F1",
+          "T-LON-F2"
+        ],
+        "return_ids": [
+          "T-LON-R1",
+          "T-LON-R2"
+        ],
+        "legal_hotels": [
+          "H-LON-1",
+          "H-LON-3"
+        ]
+      }
+    ]
+  },
+  "output": {
+    "action": "approve",
+    "vetoes": [],
+    "objections": [],
+    "reason": "The independent check passed without any issues, and the plan for ETH does not require a passport, which is compliant with the given rules. The other destinations (ATH and LON) are not selected for this trip, so their passport rules do not apply."
+  },
+  "raw": "{\n  \"action\": \"approve\",\n  \"vetoes\": [],\n  \"objections\": [],\n  \"reason\": \"The independent check passed without any issues, and the plan for ETH does not require a passport, which is compliant with the given rules. The other destinations (ATH and LON) are not selected for this trip, so their passport rules do not apply.\"\n}",
+  "usage": {
+    "prompt_tokens": 715,
+    "completion_tokens": 78,
+    "total_tokens": 793,
+    "measured": true,
+    "cost_usd": null,
+    "cost_note": "Local Ollama run; cloud cost not applicable."
+  },
+  "model": "qwen2.5:7b",
+  "provider": "ollama"
+}

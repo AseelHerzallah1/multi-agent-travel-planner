@@ -1,0 +1,22 @@
+{
+  "role": "transport",
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "model": "qwen2.5:7b",
+  "provider": "ollama",
+  "usage": {
+    "prompt_tokens": 1131,
+    "completion_tokens": 116,
+    "total_tokens": 1247,
+    "measured": true,
+    "cost_usd": null,
+    "cost_note": "Local Ollama run; cloud cost not applicable."
+  },
+  "output": {
+    "outbound_id": "T-ETH-F1",
+    "return_id": "T-ETH-R1",
+    "reason": "The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (07:30) on the outbound journey and the flight in the afternoon (12:30) on the return journey are selected to ensure Noa, the organizer, can plan the itinerary without conflicts. Both options are within the group budget and comply with the travelers' needs.",
+    "objections": []
+  },
+  "raw": "{\"outbound_id\": \"T-ETH-F1\", \"return_id\": \"T-ETH-R1\", \"reason\": \"The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (07:30) on the outbound journey and the flight in the afternoon (12:30) on the return journey are selected to ensure Noa, the organizer, can plan the itinerary without conflicts. Both options are within the group budget and comply with the travelers' needs.\", \"objections\": []}"
+}

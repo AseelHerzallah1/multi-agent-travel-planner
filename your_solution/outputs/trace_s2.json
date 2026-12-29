@@ -1,0 +1,51 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Loaded scenario and fixture world; requesting specialist proposals.",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "Selected destination ETH. ETH is a feasible option for the group, as it does not have any passport issues and all travelers can access it. The destination meets the soft wishes of the group, including tranquility and nature.",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "transport",
+    "action": "propose",
+    "summary": "Proposed T-ETH-F1 outbound and T-ETH-R1 return. The chosen outbound and return flights both depart in the morning, which is suitable for all travelers. The price is within the budget and the flights operate on the trip dates. The flight times are early enough to avoid any timing objections.",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "propose",
+    "summary": "Proposed L2 lodging H-ETH-1. This option provides a quiet hotel within Dana's step limit and fits both the group budget and personal caps. Noa's quiet wish is also respected.",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "Proposed slate preference with 5 activity selections. The preference slate was chosen to accommodate the specific preferences and constraints of each traveler, ensuring a balanced and enjoyable experience for the group.",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "Independent checker found no hard accessibility, diet, document, or budget violation.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "Independent checker passed. The candidate plan meets the budget and there are no independent check failures.",
+    "round": 1
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "status": "infeasible",
+  "check": {
+    "ok": true,
+    "fails": [],
+    "warns": []
+  },
+  "impacts": [
+    {
+      "destination": "ATH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "group_total": 14485,
+      "group_budget": 17000,
+      "extra_group_budget_needed": 0,
+      "personal_over_cap": {},
+      "travelers_left_behind": [],
+      "passport_condition": "renew_or_fulfill_document_requirement",
+      "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+    },
+    {
+      "destination": "ETH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "group_total": 9815,
+      "group_budget": 17000,
+      "extra_group_budget_needed": 0,
+      "personal_over_cap": {},
+      "travelers_left_behind": [],
+      "passport_condition": null,
+      "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+    },
+    {
+      "destination": "LON",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "group_total": 22185,
+      "group_budget": 17000,
+      "extra_group_budget_needed": 5185,
+      "personal_over_cap": {},
+      "travelers_left_behind": [],
+      "passport_condition": null,
+      "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+    },
+    {
+      "destination": "ATH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran"
+      ],
+      "group_total": 11160,
+      "group_budget": 17000,
+      "extra_group_budget_needed": 0,
+      "personal_over_cap": {},
+      "travelers_left_behind": [
+        "yael"
+      ],
+      "passport_condition": null,
+      "search_note": "Best-found checked alternative in the bounded skeleton search; global optimality is not claimed."
+    }
+  ],
+  "violated": [
+    "אילת (ETH) נפסל כי התרחיש דורש יעד בחו\"ל.",
+    "אתונה (ATH): yael passport expires 2027-05-20, needs 2027-06-11",
+    "לונדון אפשרית רק בחריגת תקציב: העלות שנמצאה 22185 מול תקציב 17000."
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "agent": "travel_agent",
+      "action": "propose",
+      "summary": "Loaded scenario and fixture world; requesting specialist proposals.",
+      "round": 1
+    },
+    {
+      "step": 2,
+      "agent": "accessibility",
+      "action": "veto",
+      "summary": "No destination/plan satisfies every hard constraint together.",
+      "round": 3
+    },
+    {
+      "step": 3,
+      "agent": "travel_agent",
+      "action": "escalate",
+      "summary": "Escalating to Noa with checked counterfactual alternatives.",
+      "round": 3
+    }
+  ]
+}

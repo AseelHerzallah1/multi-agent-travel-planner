@@ -1,0 +1,1087 @@
+{
+  "role": "itinerary",
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "input": {
+    "named_slates": {
+      "budget": [
+        {
+          "date": "2027-03-12",
+          "activity_id": "A-ETH-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "itai"
+          ]
+        },
+        {
+          "date": "2027-03-12",
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "preference": [
+        {
+          "date": "2027-03-11",
+          "activity_id": "A-ETH-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-12",
+          "activity_id": "A-ETH-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-12",
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-12",
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-13",
+          "activity_id": "A-ETH-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-13",
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-14",
+          "activity_id": "A-ETH-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-14",
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-14",
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-15",
+          "activity_id": "A-ETH-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "date": "2027-03-15",
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "itai",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    "legal_activities_by_date": {
+      "2027-03-11": [
+        {
+          "id": "A-ETH-01",
+          "name": "שנורקלינג בשמורת חוף האלמוגים",
+          "category": "nature",
+          "price_pp": 45,
+          "duration_min": 180,
+          "open": "08:30",
+          "close": "17:00",
+          "steps": 8,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-02",
+          "name": "טיול ג'יפים בהרי אילת",
+          "category": "nature",
+          "price_pp": 220,
+          "duration_min": 300,
+          "open": "08:00",
+          "close": "17:00",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-03",
+          "name": "המצפה התת-ימי",
+          "category": "culture",
+          "price_pp": 95,
+          "duration_min": 120,
+          "open": "09:00",
+          "close": "16:00",
+          "steps": 40,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-04",
+          "name": "שייט שקיעה בים סוף",
+          "category": "relax",
+          "price_pp": 120,
+          "duration_min": 120,
+          "open": "17:00",
+          "close": "19:00",
+          "steps": 6,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-05",
+          "name": "מסעדת דגים \"הנמל\"",
+          "category": "food",
+          "price_pp": 180,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "23:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-06",
+          "name": "מסעדה צמחונית \"הפרדס\"",
+          "category": "food",
+          "price_pp": 140,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "22:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": true,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-07",
+          "name": "בר ומועדון \"אלמוג\"",
+          "category": "nightlife",
+          "price_pp": 90,
+          "duration_min": 180,
+          "open": "20:30",
+          "close": "23:30",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-08",
+          "name": "ספא ובריכת מים מינרליים",
+          "category": "relax",
+          "price_pp": 160,
+          "duration_min": 120,
+          "open": "10:00",
+          "close": "18:00",
+          "steps": 0,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-09",
+          "name": "מסעדת בשרים \"האש\"",
+          "category": "food",
+          "price_pp": 220,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "23:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-10",
+          "name": "ברים בטיילת - ערב קוקטיילים",
+          "category": "nightlife",
+          "price_pp": 110,
+          "duration_min": 150,
+          "open": "21:00",
+          "close": "23:30",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "2027-03-12": [
+        {
+          "id": "A-ETH-01",
+          "name": "שנורקלינג בשמורת חוף האלמוגים",
+          "category": "nature",
+          "price_pp": 45,
+          "duration_min": 180,
+          "open": "08:30",
+          "close": "17:00",
+          "steps": 8,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-02",
+          "name": "טיול ג'יפים בהרי אילת",
+          "category": "nature",
+          "price_pp": 220,
+          "duration_min": 300,
+          "open": "08:00",
+          "close": "14:00",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-03",
+          "name": "המצפה התת-ימי",
+          "category": "culture",
+          "price_pp": 95,
+          "duration_min": 120,
+          "open": "09:00",
+          "close": "13:00",
+          "steps": 40,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-04",
+          "name": "שייט שקיעה בים סוף",
+          "category": "relax",
+          "price_pp": 120,
+          "duration_min": 120,
+          "open": "17:00",
+          "close": "19:00",
+          "steps": 6,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-05",
+          "name": "מסעדת דגים \"הנמל\"",
+          "category": "food",
+          "price_pp": 180,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "15:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-06",
+          "name": "מסעדה צמחונית \"הפרדס\"",
+          "category": "food",
+          "price_pp": 140,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "15:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": true,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-07",
+          "name": "בר ומועדון \"אלמוג\"",
+          "category": "nightlife",
+          "price_pp": 90,
+          "duration_min": 180,
+          "open": "20:30",
+          "close": "23:30",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-08",
+          "name": "ספא ובריכת מים מינרליים",
+          "category": "relax",
+          "price_pp": 160,
+          "duration_min": 120,
+          "open": "10:00",
+          "close": "14:00",
+          "steps": 0,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-09",
+          "name": "מסעדת בשרים \"האש\"",
+          "category": "food",
+          "price_pp": 220,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "23:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-10",
+          "name": "ברים בטיילת - ערב קוקטיילים",
+          "category": "nightlife",
+          "price_pp": 110,
+          "duration_min": 150,
+          "open": "21:00",
+          "close": "23:30",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "2027-03-13": [
+        {
+          "id": "A-ETH-01",
+          "name": "שנורקלינג בשמורת חוף האלמוגים",
+          "category": "nature",
+          "price_pp": 45,
+          "duration_min": 180,
+          "open": "08:30",
+          "close": "17:00",
+          "steps": 8,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-07",
+          "name": "בר ומועדון \"אלמוג\"",
+          "category": "nightlife",
+          "price_pp": 90,
+          "duration_min": 180,
+          "open": "20:30",
+          "close": "23:30",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-10",
+          "name": "ברים בטיילת - ערב קוקטיילים",
+          "category": "nightlife",
+          "price_pp": 110,
+          "duration_min": 150,
+          "open": "21:00",
+          "close": "23:30",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "2027-03-14": [
+        {
+          "id": "A-ETH-01",
+          "name": "שנורקלינג בשמורת חוף האלמוגים",
+          "category": "nature",
+          "price_pp": 45,
+          "duration_min": 180,
+          "open": "08:30",
+          "close": "17:00",
+          "steps": 8,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-02",
+          "name": "טיול ג'יפים בהרי אילת",
+          "category": "nature",
+          "price_pp": 220,
+          "duration_min": 300,
+          "open": "08:00",
+          "close": "17:00",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-03",
+          "name": "המצפה התת-ימי",
+          "category": "culture",
+          "price_pp": 95,
+          "duration_min": 120,
+          "open": "09:00",
+          "close": "16:00",
+          "steps": 40,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-04",
+          "name": "שייט שקיעה בים סוף",
+          "category": "relax",
+          "price_pp": 120,
+          "duration_min": 120,
+          "open": "17:00",
+          "close": "19:00",
+          "steps": 6,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-05",
+          "name": "מסעדת דגים \"הנמל\"",
+          "category": "food",
+          "price_pp": 180,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "23:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-06",
+          "name": "מסעדה צמחונית \"הפרדס\"",
+          "category": "food",
+          "price_pp": 140,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "22:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": true,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-07",
+          "name": "בר ומועדון \"אלמוג\"",
+          "category": "nightlife",
+          "price_pp": 90,
+          "duration_min": 180,
+          "open": "20:30",
+          "close": "23:30",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-08",
+          "name": "ספא ובריכת מים מינרליים",
+          "category": "relax",
+          "price_pp": 160,
+          "duration_min": 120,
+          "open": "10:00",
+          "close": "18:00",
+          "steps": 0,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-09",
+          "name": "מסעדת בשרים \"האש\"",
+          "category": "food",
+          "price_pp": 220,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "23:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-10",
+          "name": "ברים בטיילת - ערב קוקטיילים",
+          "category": "nightlife",
+          "price_pp": 110,
+          "duration_min": 150,
+          "open": "21:00",
+          "close": "23:30",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "2027-03-15": [
+        {
+          "id": "A-ETH-01",
+          "name": "שנורקלינג בשמורת חוף האלמוגים",
+          "category": "nature",
+          "price_pp": 45,
+          "duration_min": 180,
+          "open": "08:30",
+          "close": "17:00",
+          "steps": 8,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-02",
+          "name": "טיול ג'יפים בהרי אילת",
+          "category": "nature",
+          "price_pp": 220,
+          "duration_min": 300,
+          "open": "08:00",
+          "close": "17:00",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-03",
+          "name": "המצפה התת-ימי",
+          "category": "culture",
+          "price_pp": 95,
+          "duration_min": 120,
+          "open": "09:00",
+          "close": "16:00",
+          "steps": 40,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-04",
+          "name": "שייט שקיעה בים סוף",
+          "category": "relax",
+          "price_pp": 120,
+          "duration_min": 120,
+          "open": "17:00",
+          "close": "19:00",
+          "steps": 6,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-05",
+          "name": "מסעדת דגים \"הנמל\"",
+          "category": "food",
+          "price_pp": 180,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "23:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-06",
+          "name": "מסעדה צמחונית \"הפרדס\"",
+          "category": "food",
+          "price_pp": 140,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "22:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": true,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-07",
+          "name": "בר ומועדון \"אלמוג\"",
+          "category": "nightlife",
+          "price_pp": 90,
+          "duration_min": 180,
+          "open": "20:30",
+          "close": "23:30",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-08",
+          "name": "ספא ובריכת מים מינרליים",
+          "category": "relax",
+          "price_pp": 160,
+          "duration_min": 120,
+          "open": "10:00",
+          "close": "18:00",
+          "steps": 0,
+          "quiet": true,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-09",
+          "name": "מסעדת בשרים \"האש\"",
+          "category": "food",
+          "price_pp": 220,
+          "duration_min": 90,
+          "open": "12:00",
+          "close": "23:00",
+          "steps": 0,
+          "quiet": false,
+          "vegetarian_ok": false,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "id": "A-ETH-10",
+          "name": "ברים בטיילת - ערב קוקטיילים",
+          "category": "nightlife",
+          "price_pp": 110,
+          "duration_min": 150,
+          "open": "21:00",
+          "close": "23:30",
+          "steps": 2,
+          "quiet": false,
+          "vegetarian_ok": null,
+          "eligible_travelers": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  },
+  "output": {
+    "slate_id": "preference",
+    "selections": [
+      {
+        "date": "2027-03-11",
+        "activity_id": "A-ETH-01",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "date": "2027-03-12",
+        "activity_id": "A-ETH-06",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "date": "2027-03-13",
+        "activity_id": "A-ETH-07",
+        "traveler_ids": [
+          "itai",
+          "dana",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "activity_id": "A-ETH-01",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "activity_id": "A-ETH-07",
+        "traveler_ids": [
+          "itai",
+          "dana",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "tradeoffs": [
+      {
+        "traveler_id": "noa",
+        "issue": "nature/quiet",
+        "decision": "A-ETH-01 on 2027-03-11",
+        "reason": "Selected activity A-ETH-01 for Noa as it offers nature and a quiet experience."
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "nightlife",
+        "decision": "A-ETH-07 on 2027-03-13 and 2027-03-15",
+        "reason": "Selected activity A-ETH-07 for Itai as it provides nightlife experiences."
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "personal budget",
+        "decision": "A-ETH-01 on 2027-03-11, 2027-03-14, and 2027-03-15; A-ETH-06 on 2027-03-12",
+        "reason": "Selected activities within Ran's personal budget cap."
+      }
+    ],
+    "reason": "The preference slate was chosen to accommodate the specific wishes of Noa and Itai, while ensuring that Ran stays within his personal budget."
+  },
+  "raw": "{\n  \"slate_id\": \"preference\",\n  \"selections\": [\n    {\n      \"date\": \"2027-03-11\",\n      \"activity_id\": \"A-ETH-01\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-12\",\n      \"activity_id\": \"A-ETH-06\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-13\",\n      \"activity_id\": \"A-ETH-07\",\n      \"traveler_ids\": [\"itai\", \"dana\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-14\",\n      \"activity_id\": \"A-ETH-01\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-15\",\n      \"activity_id\": \"A-ETH-07\",\n      \"traveler_ids\": [\"itai\", \"dana\", \"ran\", \"yael\"]\n    }\n  ],\n  \"tradeoffs\": [\n    {\n      \"traveler_id\": \"noa\",\n      \"issue\": \"nature/quiet\",\n      \"decision\": \"A-ETH-01 on 2027-03-11\",\n      \"reason\": \"Selected activity A-ETH-01 for Noa as it offers nature and a quiet experience.\"\n    },\n    {\n      \"traveler_id\": \"itai\",\n      \"issue\": \"nightlife\",\n      \"decision\": \"A-ETH-07 on 2027-03-13 and 2027-03-15\",\n      \"reason\": \"Selected activity A-ETH-07 for Itai as it provides nightlife experiences.\"\n    },\n    {\n      \"traveler_id\": \"ran\",\n      \"issue\": \"personal budget\",\n      \"decision\": \"A-ETH-01 on 2027-03-11, 2027-03-14, and 2027-03-15; A-ETH-06 on 2027-03-12\",\n      \"reason\": \"Selected activities within Ran's personal budget cap.\"\n    }\n  ],\n  \"reason\": \"The preference slate was chosen to accommodate the specific wishes of Noa and Itai, while ensuring that Ran stays within his personal budget.\"\n}",
+  "usage": {
+    "prompt_tokens": 4796,
+    "completion_tokens": 593,
+    "total_tokens": 5389,
+    "measured": true,
+    "cost_usd": null,
+    "cost_note": "Local Ollama run; cloud cost not applicable."
+  },
+  "model": "qwen2.5:7b",
+  "provider": "ollama"
+}

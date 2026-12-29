@@ -1,0 +1,12 @@
+{
+  "usage": {
+    "prompt_tokens": 2050,
+    "completion_tokens": 71,
+    "total_tokens": 2121,
+    "measured": true,
+    "cost_usd": null,
+    "cost_note": "Local Ollama run; cloud cost not applicable."
+  },
+  "latency_sec": 103.999,
+  "attempt": 1
+}

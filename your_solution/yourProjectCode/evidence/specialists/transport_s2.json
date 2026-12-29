@@ -1,0 +1,123 @@
+{
+  "role": "transport",
+  "scenario_id": "s2",
+  "destination": "ETH",
+  "input": {
+    "destination": "ETH",
+    "outbound": [
+      {
+        "id": "T-ETH-F1",
+        "mode": "flight",
+        "depart": "07:30",
+        "arrive": "08:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "טיסה פנימית תל אביב לאילת (בוקר)"
+      },
+      {
+        "id": "T-ETH-F2",
+        "mode": "flight",
+        "depart": "17:30",
+        "arrive": "18:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu"
+        ],
+        "name": "טיסה פנימית תל אביב לאילת (ערב)"
+      },
+      {
+        "id": "T-ETH-B1",
+        "mode": "bus",
+        "depart": "08:00",
+        "arrive": "13:00",
+        "price_pp": 120,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "אוטובוס תל אביב לאילת"
+      }
+    ],
+    "return": [
+      {
+        "id": "T-ETH-R1",
+        "mode": "flight",
+        "depart": "12:30",
+        "arrive": "13:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "טיסה פנימית אילת לתל אביב (צהריים)"
+      },
+      {
+        "id": "T-ETH-R2",
+        "mode": "flight",
+        "depart": "19:30",
+        "arrive": "20:25",
+        "price_pp": 280,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu"
+        ],
+        "name": "טיסה פנימית אילת לתל אביב (ערב)"
+      },
+      {
+        "id": "T-ETH-B2",
+        "mode": "bus",
+        "depart": "09:00",
+        "arrive": "14:00",
+        "price_pp": 120,
+        "days": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri"
+        ],
+        "name": "אוטובוס אילת לתל אביב"
+      }
+    ]
+  },
+  "output": {
+    "outbound_id": "T-ETH-F1",
+    "return_id": "T-ETH-R1",
+    "reason": "The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (07:30) on the outbound journey and the flight in the afternoon (12:30) on the return journey are selected to ensure Noa, the organizer, can plan the itinerary without conflicts. Both options are within the group budget and comply with the travelers' needs.",
+    "objections": []
+  },
+  "raw": "{\"outbound_id\": \"T-ETH-F1\", \"return_id\": \"T-ETH-R1\", \"reason\": \"The chosen outbound and return flights operate on the trip dates and are within the budget. The flight in the morning (07:30) on the outbound journey and the flight in the afternoon (12:30) on the return journey are selected to ensure Noa, the organizer, can plan the itinerary without conflicts. Both options are within the group budget and comply with the travelers' needs.\", \"objections\": []}",
+  "usage": {
+    "prompt_tokens": 1131,
+    "completion_tokens": 116,
+    "total_tokens": 1247,
+    "measured": true,
+    "cost_usd": null,
+    "cost_note": "Local Ollama run; cloud cost not applicable."
+  },
+  "model": "qwen2.5:7b",
+  "provider": "ollama"
+}

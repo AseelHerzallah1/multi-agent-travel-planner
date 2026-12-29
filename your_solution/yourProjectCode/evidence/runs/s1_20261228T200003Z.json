@@ -1,0 +1,628 @@
+{
+  "status": "feasible",
+  "plan": {
+    "scenario_id": "s1",
+    "status": "feasible",
+    "destination": "ETH",
+    "traveler_ids": [
+      "noa",
+      "dana",
+      "itai",
+      "ran",
+      "yael"
+    ],
+    "transport": [
+      {
+        "transport_id": "T-ETH-F1",
+        "date": "2027-03-07",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      },
+      {
+        "transport_id": "T-ETH-R1",
+        "date": "2027-03-11",
+        "traveler_ids": [
+          "noa",
+          "dana",
+          "itai",
+          "ran",
+          "yael"
+        ]
+      }
+    ],
+    "lodging": [
+      {
+        "hotel_id": "H-ETH-1",
+        "check_in": "2027-03-07",
+        "check_out": "2027-03-11",
+        "rooms": [
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          },
+          {
+            "room_type": "double",
+            "traveler_ids": [
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "room_type": "single",
+            "traveler_ids": [
+              "itai"
+            ]
+          }
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-03-07",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "08:55",
+            "end": "11:55",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-08",
+        "items": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:00",
+            "end": "13:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-09",
+        "items": [
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "dana",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-10",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "08:30",
+            "end": "11:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-11",
+        "items": []
+      }
+    ],
+    "documents": [],
+    "tradeoffs": [
+      {
+        "traveler_id": "itai",
+        "issue": "nightlife preference",
+        "decision": "selected 'A-ETH-07' on 2027-03-09 and 2027-03-11",
+        "reason": "No suitable nature activities were available on these dates, and the group's budget and preferences were considered."
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "nature/quiet preference",
+        "decision": "selected 'A-ETH-01' on 2027-03-07 and 2027-03-10",
+        "reason": "This activity aligns with Noa's preference for nature and quiet, while also fitting the group's budget and preferences."
+      }
+    ],
+    "budget": {
+      "total": 13910,
+      "by_category": {
+        "transport": 2800,
+        "lodging": 9600,
+        "activities": 1510,
+        "documents": 0,
+        "local_transport": 0
+      }
+    }
+  },
+  "trace": [
+    {
+      "step": 1,
+      "agent": "travel_agent",
+      "action": "propose",
+      "summary": "Loaded scenario and fixture world; requesting specialist proposals.",
+      "round": 1
+    },
+    {
+      "step": 2,
+      "agent": "travel_agent",
+      "action": "propose",
+      "summary": "Selected destination ETH. אילת היא מטרה מקומית ומקיימת את כל התנאים של הטיול. לאישור הטיול אין בעיות תרבותיות או פספיפיות. המטרה היא שקט וטבע, מה שמתאים לבקשות של נועה וירן.",
+      "round": 1
+    },
+    {
+      "step": 3,
+      "agent": "transport",
+      "action": "propose",
+      "summary": "選擇了早上出发和下午返回的直飞航班，适合所有乘客，特别是对阶梯有顾虑的乘客Dana。",
+      "round": 1
+    },
+    {
+      "step": 4,
+      "agent": "budget",
+      "action": "propose",
+      "summary": "This option places Dana in a hotel with steps <= 10 and meets the group budget while respecting personal caps.",
+      "round": 1
+    },
+    {
+      "step": 5,
+      "agent": "itinerary",
+      "action": "propose",
+      "summary": "The preference slate was chosen to accommodate the specific preferences of Noa and Itai, while also considering the group's budget and the availability of activities. The tradeoffs made ensure that the overall experience is enjoyable for all travelers.",
+      "round": 1
+    },
+    {
+      "step": 6,
+      "agent": "accessibility",
+      "action": "veto",
+      "summary": "Yael's passport expires before the end of the trip, violating the hard constraint on valid passports.",
+      "round": 1
+    },
+    {
+      "step": 7,
+      "agent": "accessibility",
+      "action": "approve",
+      "summary": "Yael's passport expires before the end of the trip, violating the hard constraint on valid passports.",
+      "round": 1
+    },
+    {
+      "step": 8,
+      "agent": "travel_agent",
+      "action": "approve",
+      "summary": "The candidate plan meets all the criteria as per the independent check and falls within the budget.",
+      "round": 1
+    }
+  ],
+  "check": {
+    "ok": true,
+    "fails": [],
+    "warns": [],
+    "details": {
+      "feasible": {
+        "ok": true,
+        "fails": [],
+        "warns": [],
+        "costs": {
+          "total": 13910,
+          "by_category": {
+            "transport": 2800,
+            "lodging": 9600,
+            "activities": 1510,
+            "documents": 0,
+            "local_transport": 0
+          },
+          "per_traveler": {
+            "noa": 2590,
+            "dana": 2680,
+            "itai": 3280,
+            "ran": 2680,
+            "yael": 2680
+          },
+          "lodging_shares": [
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
+                "yael"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "single",
+              "traveler_ids": [
+                "itai"
+              ],
+              "room_total": 2400,
+              "share_each": 2400.0
+            }
+          ]
+        },
+        "costs_raw": {
+          "total": 13910.0,
+          "by_category": {
+            "transport": 2800.0,
+            "lodging": 9600.0,
+            "activities": 1510.0,
+            "documents": 0.0,
+            "local_transport": 0.0
+          },
+          "per_traveler": {
+            "noa": 2590.0,
+            "dana": 2680.0,
+            "itai": 3280.0,
+            "ran": 2680.0,
+            "yael": 2680.0
+          },
+          "lodging_shares": [
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
+                "yael"
+              ],
+              "room_total": 3600,
+              "share_each": 1800.0
+            },
+            {
+              "hotel_id": "H-ETH-1",
+              "room_type": "single",
+              "traveler_ids": [
+                "itai"
+              ],
+              "room_total": 2400,
+              "share_each": 2400.0
+            }
+          ],
+          "nights": 4,
+          "required_documents": []
+        }
+      }
+    }
+  },
+  "trace_check": {
+    "ok": true,
+    "fails": [],
+    "warns": []
+  },
+  "evidence": {
+    "llm_calls": [
+      {
+        "agent": "travel_agent",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 49.293,
+        "usage": {
+          "prompt_tokens": 967,
+          "completion_tokens": 213,
+          "total_tokens": 1180,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "destination": "ETH",
+          "reason": "אילת היא מטרה מקומית ומקיימת את כל התנאים של הטיול. לאישור הטיול אין בעיות תרבותיות או פספיפיות. המטרה היא שקט וטבע, מה שמתאים לבקשות של נועה וירן.",
+          "rejected": [
+            {
+              "destination": "ATH",
+              "reason": "דנה לא יכולה לעלות על יותר מ-10 מדרגות, מה שפוגע במשהו מהתיירות האתונהית. בנוסף, יש בעיה עם תעודת זהות של יאלה שפוגעת בטיול."
+            },
+            {
+              "destination": "LON",
+              "reason": "אכן לונדון היא מטרה מקומית, אך היא לא מתאימה לתנאי השקט והטבע של הבקשות של נועה וירן."
+            }
+          ]
+        },
+        "raw": "{\n  \"destination\": \"ETH\",\n  \"reason\": \"אילת היא מטרה מקומית ומקיימת את כל התנאים של הטיול. לאישור הטיול אין בעיות תרבותיות או פספיפיות. המטרה היא שקט וטבע, מה שמתאים לבקשות של נועה וירן.\",\n  \"rejected\": [\n    {\n      \"destination\": \"ATH\",\n      \"reason\": \"דנה לא יכולה לעלות על יותר מ-10 מדרגות, מה שפוגע במשהו מהתיירות האתונהית. בנוסף, יש בעיה עם תעודת זהות של יאלה שפוגעת בטיול.\"\n    },\n    {\n      \"destination\": \"LON\",\n      \"reason\": \"אכן לונדון היא מטרה מקומית, אך היא לא מתאימה לתנאי השקט והטבע של הבקשות של נועה וירן.\"\n    }\n  ]\n}"
+      },
+      {
+        "agent": "transport",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 9.93,
+        "usage": {
+          "prompt_tokens": 1120,
+          "completion_tokens": 61,
+          "total_tokens": 1181,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "outbound_id": "T-ETH-F1",
+          "return_id": "T-ETH-R1",
+          "reason": "選擇了早上出发和下午返回的直飞航班，适合所有乘客，特别是对阶梯有顾虑的乘客Dana。",
+          "objections": []
+        },
+        "raw": "{\"outbound_id\": \"T-ETH-F1\", \"return_id\": \"T-ETH-R1\", \"reason\": \"選擇了早上出发和下午返回的直飞航班，适合所有乘客，特别是对阶梯有顾虑的乘客Dana。\", \"objections\": []}"
+      },
+      {
+        "agent": "budget",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 18.826,
+        "usage": {
+          "prompt_tokens": 7249,
+          "completion_tokens": 44,
+          "total_tokens": 7293,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "lodging_option_id": "L2",
+          "reason": "This option places Dana in a hotel with steps <= 10 and meets the group budget while respecting personal caps.",
+          "objections": []
+        },
+        "raw": "{\"lodging_option_id\": \"L2\", \"reason\": \"This option places Dana in a hotel with steps <= 10 and meets the group budget while respecting personal caps.\", \"objections\": []}"
+      },
+      {
+        "agent": "itinerary",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 114.723,
+        "usage": {
+          "prompt_tokens": 5320,
+          "completion_tokens": 535,
+          "total_tokens": 5855,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "slate_id": "preference",
+          "selections": [
+            {
+              "date": "2027-03-07",
+              "activity_id": "A-ETH-01",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-08",
+              "activity_id": "A-ETH-06",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-09",
+              "activity_id": "A-ETH-07",
+              "traveler_ids": [
+                "itai",
+                "dana",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-10",
+              "activity_id": "A-ETH-01",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "date": "2027-03-11",
+              "activity_id": "A-ETH-07",
+              "traveler_ids": [
+                "itai",
+                "dana",
+                "ran",
+                "yael"
+              ]
+            }
+          ],
+          "tradeoffs": [
+            {
+              "traveler_id": "itai",
+              "issue": "nightlife preference",
+              "decision": "selected 'A-ETH-07' on 2027-03-09 and 2027-03-11",
+              "reason": "No suitable nature activities were available on these dates, and the group's budget and preferences were considered."
+            },
+            {
+              "traveler_id": "noa",
+              "issue": "nature/quiet preference",
+              "decision": "selected 'A-ETH-01' on 2027-03-07 and 2027-03-10",
+              "reason": "This activity aligns with Noa's preference for nature and quiet, while also fitting the group's budget and preferences."
+            }
+          ],
+          "reason": "The preference slate was chosen to accommodate the specific preferences of Noa and Itai, while also considering the group's budget and the availability of activities. The tradeoffs made ensure that the overall experience is enjoyable for all travelers."
+        },
+        "raw": "{\n  \"slate_id\": \"preference\",\n  \"selections\": [\n    {\n      \"date\": \"2027-03-07\",\n      \"activity_id\": \"A-ETH-01\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-08\",\n      \"activity_id\": \"A-ETH-06\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-09\",\n      \"activity_id\": \"A-ETH-07\",\n      \"traveler_ids\": [\"itai\", \"dana\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-10\",\n      \"activity_id\": \"A-ETH-01\",\n      \"traveler_ids\": [\"noa\", \"dana\", \"itai\", \"ran\", \"yael\"]\n    },\n    {\n      \"date\": \"2027-03-11\",\n      \"activity_id\": \"A-ETH-07\",\n      \"traveler_ids\": [\"itai\", \"dana\", \"ran\", \"yael\"]\n    }\n  ],\n  \"tradeoffs\": [\n    {\n      \"traveler_id\": \"itai\",\n      \"issue\": \"nightlife preference\",\n      \"decision\": \"selected 'A-ETH-07' on 2027-03-09 and 2027-03-11\",\n      \"reason\": \"No suitable nature activities were available on these dates, and the group's budget and preferences were considered.\"\n    },\n    {\n      \"traveler_id\": \"noa\",\n      \"issue\": \"nature/quiet preference\",\n      \"decision\": \"selected 'A-ETH-01' on 2027-03-07 and 2027-03-10\",\n      \"reason\": \"This activity aligns with Noa's preference for nature and quiet, while also fitting the group's budget and preferences.\"\n    }\n  ],\n  \"reason\": \"The preference slate was chosen to accommodate the specific preferences of Noa and Itai, while also considering the group's budget and the availability of activities. The tradeoffs made ensure that the overall experience is enjoyable for all travelers.\"\n}"
+      },
+      {
+        "agent": "accessibility",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 67.699,
+        "usage": {
+          "prompt_tokens": 1444,
+          "completion_tokens": 233,
+          "total_tokens": 1677,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "action": "veto",
+          "vetoes": [
+            {
+              "constraint": "passport_expires",
+              "evidence": "Passport expiration dates for travelers are as follows: Noa - 2030-08-01, Dana - 2031-02-15, Itai - 2029-11-30, Ran - 2030-05-10, Yael - 2027-05-20. Yael's passport expires on 2027-05-20, which is before the trip end date of 2027-03-11.",
+              "travelers": [
+                "yael"
+              ],
+              "revision": "Revise the travel plan to ensure Yael's passport is valid for the duration of the trip, or consider alternative travel arrangements for Yael."
+            }
+          ],
+          "objections": [],
+          "reason": "Yael's passport expires before the end of the trip, violating the hard constraint on valid passports."
+        },
+        "raw": "{\n  \"action\": \"veto\",\n  \"vetoes\": [\n    {\n      \"constraint\": \"passport_expires\",\n      \"evidence\": \"Passport expiration dates for travelers are as follows: Noa - 2030-08-01, Dana - 2031-02-15, Itai - 2029-11-30, Ran - 2030-05-10, Yael - 2027-05-20. Yael's passport expires on 2027-05-20, which is before the trip end date of 2027-03-11.\",\n      \"travelers\": [\"yael\"],\n      \"revision\": \"Revise the travel plan to ensure Yael's passport is valid for the duration of the trip, or consider alternative travel arrangements for Yael.\"\n    }\n  ],\n  \"objections\": [],\n  \"reason\": \"Yael's passport expires before the end of the trip, violating the hard constraint on valid passports.\"\n}"
+      },
+      {
+        "agent": "travel_agent",
+        "model": "qwen2.5:7b",
+        "provider": "ollama",
+        "latency_sec": 11.261,
+        "usage": {
+          "prompt_tokens": 303,
+          "completion_tokens": 40,
+          "total_tokens": 343,
+          "measured": true,
+          "cost_usd": null,
+          "cost_note": "Local Ollama run; cloud cost not applicable."
+        },
+        "attempt": 1,
+        "parsed": {
+          "decision": "accept",
+          "reason": "The candidate plan meets all the criteria as per the independent check and falls within the budget.",
+          "revise_targets": []
+        },
+        "raw": "{\n  \"decision\": \"accept\",\n  \"reason\": \"The candidate plan meets all the criteria as per the independent check and falls within the budget.\",\n  \"revise_targets\": []\n}"
+      }
+    ],
+    "rounds": [],
+    "destination_brief": [
+      {
+        "destination": "ETH",
+        "name": "אילת",
+        "abroad": false,
+        "blockers": [],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-ETH-F1",
+          "T-ETH-F2",
+          "T-ETH-B1"
+        ],
+        "return_ids": [
+          "T-ETH-R1",
+          "T-ETH-R2",
+          "T-ETH-B2"
+        ],
+        "legal_hotels": [
+          "H-ETH-1",
+          "H-ETH-2"
+        ]
+      },
+      {
+        "destination": "ATH",
+        "name": "אתונה",
+        "abroad": true,
+        "blockers": [
+          "passport"
+        ],
+        "passport_issues": [
+          "yael passport expires 2027-05-20, needs 2027-06-11"
+        ],
+        "outbound_ids": [
+          "T-ATH-F1",
+          "T-ATH-F2"
+        ],
+        "return_ids": [
+          "T-ATH-R1",
+          "T-ATH-R2"
+        ],
+        "legal_hotels": [
+          "H-ATH-2"
+        ]
+      },
+      {
+        "destination": "LON",
+        "name": "לונדון",
+        "abroad": true,
+        "blockers": [],
+        "passport_issues": [],
+        "outbound_ids": [
+          "T-LON-F1",
+          "T-LON-F2"
+        ],
+        "return_ids": [
+          "T-LON-R1",
+          "T-LON-R2"
+        ],
+        "legal_hotels": [
+          "H-LON-1",
+          "H-LON-3"
+        ]
+      }
+    ],
+    "feasibility_search": {
+      "examined": 850,
+      "feasible_found": 35,
+      "note": "Search covers legal destinations, traveler subsets when allowed, operating transport pairs, bounded room packings, and a preference slate. It is not a claim of global optimality over every activity combination."
+    }
+  },
+  "agent_error": null
+}
